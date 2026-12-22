@@ -1,0 +1,58 @@
+{
+  "firestore.rules": {
+    "after": "cfad55953b57bfd35600aca746485b2cd507c72effe8e5f557c7857ca5ee6317",
+    "before": "38061c2ecf0ddf6c6781edaec1757a2e341adc2320255bd0591262f14ae40746"
+  },
+  "lib/models/user_profile.dart": {
+    "after": "d1ed2ee7a4e3e0f2c3e60c3ca5afdc543ddd4082a9d8776a0572a395742788b0",
+    "before": "2e31d1e6827196f976e5557853dbe340f5ff2eb3c515842d7950fd7cb3b502fa"
+  },
+  "lib/screens/manual_location_picker_screen.dart": {
+    "after": "f1c9085d6eccd2086db70ddf8067e4c58c6479fc6e92fc34feb040fde3480688",
+    "before": "18ce8b5523d763beff7aaac34669173a93c03138439b8efa9e2286bc35eb4181"
+  },
+  "lib/screens/product_list_screen.dart": {
+    "after": "8e8d64bbbf713fa979c5aec73c55646df062e09db291be97cdee3eac8747bd53",
+    "before": "ce238080c360f40c2c6baf940ec8ad3333218a6784d3aae4ebb68e998759590c"
+  },
+  "lib/screens/profile_screen.dart": {
+    "after": "b164425056b33e03382f5b428604c6911e70fb0e3ba2d7c2328cedd041d3a9fb",
+    "before": "020601b064d7156380e9bfa2c300084603ab296606a6a90e7639c9adfc56ee83"
+  },
+  "lib/services/profile_service.dart": {
+    "after": "818a557564e0c90482f6867b91837f932548fba00ac9b161e2c7f1d68e5eff36",
+    "before": "c4a839c952985f7a7869ab45357c3fdf4ded2096ae7743389b662c136498862b"
+  },
+  "tools/check_map_location_phase10.py": {
+    "after": "e98c64fabda22eebfdced9c8a11cd49603537a2e23efcc11e134aa1f93c17749",
+    "before": "9da1d1264215550410971fda7c92d1c2b7faa2ad8f2537bc05272848cadc9c08"
+  },
+  "tools/check_map_location_phase12.py": {
+    "after": "33770dfaa710b959212bbdb09ad7b43de25e8e34978be96dd5b3248789149479",
+    "before": "4b4650173960097f96be986a1e862829167b6d5ff993d95ed60f5196ede9e822"
+  },
+  "tools/check_map_location_phase13.py": {
+    "after": "ac0d65fefa52bd05c8d23b71b63e3f36a9af210620e9a36283533c7228ea25f6",
+    "before": "067afcf80b4f2bdd9515aa782b06648722b6eefa82ef3c0d0f65ec93d99e1849"
+  },
+  "tools/check_map_location_phase14.py": {
+    "after": "9e9d425522dfb65ba0363b04d275e7f562f63bf1a2411e9a158e1237da1b8356",
+    "before": "5add1e97bf0bde68b77d77ef4ab92ffcc94189df9a90a4e1f646a8d1e79c1910"
+  },
+  "tools/check_phase04.py": {
+    "after": "b35cccf7e32e9cb0630d578087408f96c1f36c6ac743d6ef6c1d181d5ef39e4c",
+    "before": "5f9353549478c3211024e97d37771670c074783a04ad54a01fba615bb81e1ec0"
+  },
+  "tools/check_phase08.py": {
+    "after": "77801492d277735dbd11f2dbaff21c853b4b5d664f1151c679c53b56fb7a3911",
+    "before": "fd5261f8d1f70b968fcb3bd3ad555fc2bd3ce3cf252fd02b2ba47a2dc00e2b68"
+  },
+  "tools/check_phase09.py": {
+    "after": "447893af968200e3a522eddbf4a4da2d3730d68b69fe3cd419cb7b1dd70163f4",
+    "before": "4d7ed5bd7b6c7a2b65c5db44c4cba0dff8bffa3b42772d2cded7ab80237e8698"
+  },
+  "tools/rules_tests/rules.test.mjs": {
+    "after": "e7b7ecf8fed72f87a8c04815d164304697e45878f8b3c817be716d46859a7915",
+    "before": "fe957413f68c3c8b40a5c9a66cbfdb95a5e6c2134c61edf9a089f95609269d69"
+  }
+}

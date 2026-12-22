@@ -1,0 +1,42 @@
+{
+  "README.md": {
+    "after": "0acb3863533e04ee882cb50057122a971f01fcd3af05ce51ea3e832181e76599",
+    "before": "20dc92804eea5e3f7a5ef931db9ed9fdd945ff229ef23264c30b9d860aa375d2"
+  },
+  "docs/TEST_REPORT.md": {
+    "after": "a6a506c20196ce49938e1a537df7c49b029bd82812115399730054b7f2a6eb06",
+    "before": "037f37fa98b3f3998f9dc05a086595f02273de9654a0c86b36aa4a0e4307a5c2"
+  },
+  "lib/screens/main_navigation_host.dart": {
+    "after": "3edbe79ffbc0112d55e549551f5f5e6f0de3bdab8543365f8e2304143c3c54b5",
+    "before": "ea240351b23372be1906b3ffb4e448cf2f4c5698b6c0fe1e81e3e082a77f714d"
+  },
+  "lib/screens/product_list_screen.dart": {
+    "after": "a04797e2808fdd397f5725f28f6251f15721ea1dd9943f8a10fbb36a6d5f1026",
+    "before": "630b5938a1f2d65046aa95cd569c374cf75f6cb5d94de9a19949fca4a217a037"
+  },
+  "lib/screens/profile_screen.dart": {
+    "after": "8d20f3e210ba34897d015149bd8bf80f613e9beaafdc0b2280ae32886727dbfc",
+    "before": "1df712e04be469671490ed7b22f31a70523e87abddfd27799924103c99106556"
+  },
+  "test/home_integration_test.dart": {
+    "after": "fced636d6a6edb3a81627907a722f80082126c22764324305f0298ba48908368",
+    "before": "2812e0698ccde1eaf58a140b30cccbccf0925c4c6fcc6e93b528d7cd20d425a5"
+  },
+  "test/main_navigation_host_test.dart": {
+    "after": "0cdd3956c24ad541815cdc90fb3e6dbcd3b6908cf8b0575d537868b920223c88",
+    "before": "3a614bb7ce5609d617abc62236932aa4d064f5d2f9a40ba1402c59b0631de7d8"
+  },
+  "tools/check_phase02.py": {
+    "after": "eebd45a96c7b88c599eeafabd297ae6a11f894383695333293d5ccd36f4ed813",
+    "before": "4c8e054b6dce8ffee7950c60dffc13a97295dd849a50539aae4eefc91c0f54e8"
+  },
+  "tools/check_phase03.py": {
+    "after": "aecdc9c34f182611543aeb661133527272c82983862fe257671f4bbf11f1fc08",
+    "before": "58cbf5367d2189935ee49ce222ec9543f70bda1a7079a4dbeec8b8a8d54d1664"
+  },
+  "tools/preserved_files.py": {
+    "after": "66de9991ffce451955813448cb94aef52b34f01dab3902837bd49f6fbaf92d54",
+    "before": "db42863c29668e6ed7f6471f65521a3a2279cac0c3846bcce67ba5515aed6f5c"
+  }
+}

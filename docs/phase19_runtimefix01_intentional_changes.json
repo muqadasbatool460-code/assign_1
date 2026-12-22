@@ -1,0 +1,150 @@
+{
+  "lib/models/delivery_address_draft.dart": {
+    "after": "768310bad7d54df72c923eeea05cf4be6d55fccc1389f7bbfae04925f7292ecc",
+    "before": "e9028090c7006aa62306122933aeca8a095504bda30b5e63862609328847e4b2"
+  },
+  "lib/models/delivery_location.dart": {
+    "after": "1108d8329c98077a1b807a5ab735ec58d451a35c4c54cd4ad9005660436dd17a",
+    "before": "7c0b9295c31e61a9017bea7f6d492a8d66ba4aa66722eeacff83646450403a72"
+  },
+  "lib/models/profile_location_binding.dart": {
+    "after": "4440248702d0f46a2fe52fa1353f41a6819712e4f7e6fe8880bb2abb0b630c17",
+    "before": "a0781445c5a293edda35336693c52bdc294fd39fa17ee982c0e31a5754af0e96"
+  },
+  "lib/screens/checkout_screen.dart": {
+    "after": "c246dfed5ecc3962f50bba4a01d225192996b88cf4e6c8eb219e37b63096395c",
+    "before": "684bab82f8803884a88e8a6f7b30da5dd3e7aedcaa96cdce228a07e5eccb08f9"
+  },
+  "lib/screens/delivery_address_review_screen.dart": {
+    "after": "662e65a03f2dcd8d96bd65a278d3a399d3cbf0eaddd15f8357b2f216202d8e5b",
+    "before": "373a9d0a5ffcf39a8146fbc73042d7c86cdb1fa5b2b839c9c027313e26353100"
+  },
+  "lib/screens/device_location_screen.dart": {
+    "after": "1464d122fe478025b92b100906b99551b2ea3c4f1bf38c86206c9014f32664ce",
+    "before": "3eaef7e06dc91c1b39b9407cc8dcd2008d288114f3be82ee8546be326bbeeba5"
+  },
+  "lib/screens/location_picker_preview_screen.dart": {
+    "after": "665a378b774491e2b2f38e0112d365c1075d628b1b61e9068ca42674c0c3a788",
+    "before": "4b10ce1627cf5c87392a97286a5c57c58a857cae7cee6eea72c7c7c64695f199"
+  },
+  "lib/screens/manual_location_picker_screen.dart": {
+    "after": "10c25c4f8dec7adc7dc1a904a523d5f46f15a6a7b2297a8f1443623f4c7bd202",
+    "before": "0b8fe0ced3d74962975d5e484348a6788bdafb765504950ed50196a1427e690f"
+  },
+  "lib/screens/profile_screen.dart": {
+    "after": "08a4c575e449caafaa41bcf7c8df4c77edfcc9af0f70bc536df50a8820acbac1",
+    "before": "18f97fe21d4cfe9d12240a684760c921f0f8ac8ca42de0b89afe93994635c358"
+  },
+  "lib/services/address_lookup_controller.dart": {
+    "after": "5639e1062dcfd9bbd51c0f9af759b7ba3e14a9d902e657a3ea04589a33032634",
+    "before": "fc8c3be5793ba6d4f0882aace086b3c1c5bba782ce30ffac79d251e7568b8004"
+  },
+  "lib/services/location_service.dart": {
+    "after": "4265b28467f37f89dd338f2ef933a652e377d7984e99e77d6042488d7ec8d09c",
+    "before": "a1f929a0a893a16b0b17b7d81504e4ebbeaf30798a473b021f5aedafbb58edf2"
+  },
+  "lib/services/manual_pin_selection.dart": {
+    "after": "091b427a8a30ffd64c51b7f435cd97664c42c267b42fa898eb300da3fbb62c09",
+    "before": "6f1a9a4a1dbeb51d1d41adcb8582bea2ceac4c5ca58e03c5532d0aae02689a0f"
+  },
+  "lib/services/map_provider.dart": {
+    "after": "fbbdb5f4c17d7b26cb69aff070fbe213dc318bb62143bc758a4a94940dbe276b",
+    "before": "a3044908fb9e099b2f7c0df30fb79f905d4e97c9d3dfda59c8e90609b71ee07f"
+  },
+  "lib/widgets/delivery_map.dart": {
+    "after": "226b30a4a9925cd174bed4ec787f07ce1b61c50d19603a203d983c0787db51a1",
+    "before": "e7bee4c4907dfbd18aefc000ffd0622286104e970729033b51b9e0f8b6059859"
+  },
+  "lib/widgets/order_destination_section.dart": {
+    "after": "f44080482216b3b6d70f402a05ef2bc90d3aecfe0b5f1c50aae80e9589c5d6cc",
+    "before": "3a24c6165d6e3385cbde9452b1735adb034b6eab0caec343d266fbeaa3c85759"
+  },
+  "lib/widgets/order_session_guard.dart": {
+    "after": "37d37248f6468c734df88aa6731f65958cd428ea77af95c0285d342e71d6407f",
+    "before": "c9a65b2915e43a10a85ba7ef41eaa7799fd2678dde40c83df29983f41b6d6d44"
+  },
+  "pubspec.yaml": {
+    "after": "b310453a313d582cc2df281bd63e4e724ff241bb2adab910b929d8062db01283",
+    "before": "cc59ab4cfb92d8b7fe416a6c34b5bdb6a91097beb67196e6b8701abc548901ed"
+  },
+  "test/manual_location_picker_test.dart": {
+    "after": "488e09a4e82fb28d11bac6c7deb2376fabf3c3f20d0269cb07463df4bb331abd",
+    "before": "51d5cbfac3910cfad6ecb0601d7ca10bd80201042862c706e52ac9863d3d1d7c"
+  },
+  "test/map_preview_test.dart": {
+    "after": "97a4dbe7fbe6d32f37ca526f2bfad2e3dcfb54325afb276f9be958710bfc4400",
+    "before": "bc46772fd45767d906be40df68212dfd43a456c4a7a8c8f1dfae03d940f71fdb"
+  },
+  "test/map_provider_test.dart": {
+    "after": "6dcc3eb2046bbc6ebe83dbf57bfa101c3f9819ab540af984ab55ea0e1f5e95c8",
+    "before": "d5233f7eb68678b0d404a0ea105cf9ad2c6011e616c7077e5abcbb8c9b9fa19d"
+  },
+  "test/order_historical_location_widget_test.dart": {
+    "after": "1e4ad34378ea92dfea05247fd781d0f4fd5cb1662f21257fe8056fa0b721178b",
+    "before": "9694fcd1f951af27cf804456a8e932841b4fff09c7071f6e7a8b082b1a522ec2"
+  },
+  "test/phase14_picker_widget_test.dart": {
+    "after": "309a833a38d18d181e9e9fa7c262c47fa22c82c493a2c707445395fe6ee0252a",
+    "before": "66ef1a5b7d2e32b6c4d091af38b4b8097059461ee61270ed6b74a56af98cb4a9"
+  },
+  "test/phase18_hardening_test.dart": {
+    "after": "57dddb287378d48fcedde5aa29f32386b002a5ae4b76755ddbb5bdf5042a2fd8",
+    "before": "445576749be0c0dded1fa7e8e6d13f42d19311dee2d80e512e288c6d9b34a9a5"
+  },
+  "test/profile_delivery_location_test.dart": {
+    "after": "6f90739b476de12e80a3f9dd09a6231418bdab1fc118a9111c50aef0036f1d7f",
+    "before": "9d4b7c30990136604864c270f1c39fb66b34cbc5ea3a83d6a7e1a1ba41cb63f6"
+  },
+  "test/profile_screen_test.dart": {
+    "after": "6752f5d95564d66f77ea6ad56645bc5c52103448f959fce79f13e20b0e0ecf54",
+    "before": "834d626f346fdaec70f2d92a5c6d9eaabb8dfc196572a310f20adbedaddbddfb"
+  },
+  "test/raster_map_pin_test.dart": {
+    "after": "6b45ef93b1d1979d3cfc08e99b6c67709ea9ad7bf4204a0c49b5f1f1a7e17d39",
+    "before": "772b04ce6fb87c27ebdb27d547d845aeb9de35860f1f61fdfe89a01f627b23d4"
+  },
+  "tools/check_baseline.py": {
+    "after": "49a40ae78859a6255bbb64fe435539ae47bfe45653ddff9660b61024f9449ba5",
+    "before": "961c6ed674d4c846b0ce32656b001de7276c9c400a55ba24f49643806022d597"
+  },
+  "tools/check_map_location_phase10.py": {
+    "after": "f10f014fabc9fff95156947ee1fd41d9dbc63bac97611870abc979d857c895ef",
+    "before": "9092a37caef66dafd6ca53cebf3c78a2601ba125265087ce836f636fa5003ae8"
+  },
+  "tools/check_map_location_phase11.py": {
+    "after": "3b410a2a6bd1f0d29dc57a294f0b68d092bffd080ebd658edf454fd5053deb50",
+    "before": "001dc7371b976f7631bf08ef08e4eeee1afd21a00d6e1a5f3fbf67e4e4e4cbed"
+  },
+  "tools/check_map_location_phase12.py": {
+    "after": "61ba5df433a4ba187411e84841b7c31f31276ad62aed7ad368f88939c8be63c3",
+    "before": "99d9691741f5d0ee67aab8a20b8656940bcfdfc9c413b2744d0e9703a0a88b6b"
+  },
+  "tools/check_map_location_phase13.py": {
+    "after": "5f1a4c1b36bcd2b779ebaa709eec9f037dcbbe8d5359c54e0c374e6d24c2012e",
+    "before": "458ffbea48556eb9ca4577fc43772751d097ffd2be2f85e9ac48803cb60ee2e5"
+  },
+  "tools/check_map_location_phase14.py": {
+    "after": "be5986e26dfcf04aa76a2480d13e25847cc5fc92a1d74392d7d8f9844ab03da7",
+    "before": "306d5590ed0669ddaa093eb2f8dcbcb1898bec4c510e021a8d8f226f965cd8b8"
+  },
+  "tools/check_map_location_phase15.py": {
+    "after": "3f98a2b76ca7c18da3ae74a4c2519f2c7fd998ef9cfbaf1687b4000a66307d3c",
+    "before": "5bdc05232a4ab1e96e92de7690ffe0f899cfad65746d50b7df5ffcbc39957de4"
+  },
+  "tools/check_map_location_phase16.py": {
+    "after": "9dc28322a01e44bcad0474404385850c0ee29b2c08ed9ccf471c5567c6f68277",
+    "before": "86e4e5be24c37830ce46b5929c5c789ac122d49f52a6106ee037544099a3345f"
+  },
+  "tools/check_map_location_phase17.py": {
+    "after": "09f7b9c0cd5fe30f40596e505ed6ac56501754f400fecbdac1ac46be0e6bd54a",
+    "before": "6da1ab4c2e7e3f8c5667ddc183653e62d5084201a11555efdbd831dfc03f0f66"
+  },
+  "tools/check_map_location_phase18.py": {
+    "after": "5771bcdb7951f6b7f2537538fa79a9ef035714ffb86da7d6be00fa263c64ea1e",
+    "before": "b8249de0f4909c5445a2c9a162a08552dfb7ac81ff7a88a224e4256917eb3ed5"
+  },
+  "tools/check_map_location_phase19.py": {
+    "after": "82b5f783edb367b4c8d53f71eb72fbaada290b5c781f24aefb1a41dfca4d8560",
+    "before": "9c8e918a4b69e63ae304be2f4aa2323d4f11ecc247f4c33bda0d25b8d9ac0d98"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "after": "f007e93b7aaeb838f9c81c3da93c7993b53eddbf1765cb01daf3f0bbcee6a110",
+    "before": "1df2acdd6e0be799445e0d50d81e207044946615f76be4375b95e3a8ec65a042"
+  },
+  "android/app/build.gradle.kts": {
+    "after": "8d62c4cefbcf68a83923d729949f96109e7dedfd4160acae55cda199493c6897",
+    "before": "4052cea0894c7ca8aa103c207144ed46a8151cca79eca02920b8039dff4b804d"
+  },
+  "android/app/src/main/AndroidManifest.xml": {
+    "after": "8dbd27c9228ac699d98fee93eb756faf8c1f386dcc605b9e49c3c4b25a59ac03",
+    "before": "1028b950407c06b706c84b09868efb8e6e6e147e8bec201da81812c4b424cdaf"
+  },
+  "docs/TEST_REPORT.md": {
+    "after": "c1aec137ee4e5a99951386a2853e14b1d0bcb73ab7f46b167d83687991cd3fcb",
+    "before": "1568661eadd57a1acccd2da31a9f46a96df4c857ac9fdb0e7b5ee82d38438525"
+  },
+  "lib/main.dart": {
+    "after": "47ecd17fea58187ad3d82e81ed49a8d9bdab3d3b3d1422773694b0163451a1cb",
+    "before": "a7e92e9632c2397ea060ec4bbf4f6bbd0027914855567ee5239102467a09b94d"
+  },
+  "lib/screens/product_list_screen.dart": {
+    "after": "2d9e7f62fb0463bde3abdaf4e837fb5d4455adc010b7ad70875deeb8a933ac08",
+    "before": "42556179ab882b1253f0c37dbcb05e174e0e5d92b7145c9fe86d51240e473746"
+  },
+  "pubspec.yaml": {
+    "after": "9ba93ddc138aac9f8d7661c605690b2b30037aae1b0d1a20f5f8f632219c77a5",
+    "before": "d61898ccb87f8293c304997c7dac5bda5997426af448aa4fcc1bd855a60aa5d7"
+  },
+  "tools/check_baseline.py": {
+    "after": "c3fb0a65d3858488674a27015e8f07ea30c16376309dd2115daf85d5b58f7ff2",
+    "before": "01fa1fc5fbf1b18924842369607760dcb0b6ccdd0720c677adb85887835204b4"
+  }
+}

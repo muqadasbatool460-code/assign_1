@@ -1,0 +1,34 @@
+{
+  "android/app/src/main/AndroidManifest.xml": {
+    "after": "d4a00c7347266999c321d37fb8ef266dcc5efcaccb19f0a9c83b5a61d9ffcbd6",
+    "before": "8dbd27c9228ac699d98fee93eb756faf8c1f386dcc605b9e49c3c4b25a59ac03"
+  },
+  "lib/widgets/location_pin_preview.dart": {
+    "after": "56febb59b85b91405604453d6b4a53dbfb01c4973474c060fe9e2e8fef342ba7",
+    "before": "9d404545d93161e3abd33b51d4d5897ee1fc2f9e17969bf57d6ad88cdcfea872"
+  },
+  "lib/widgets/settings_section.dart": {
+    "after": "9877498545f46935301a787f1cc872284417bf399d4857cbb940392c8e6ec451",
+    "before": "a3c38bc48b0e13598708bb8a17609d9af0fb5d445f459b27c556487a61dd929a"
+  },
+  "pubspec.yaml": {
+    "after": "45a0e59193665cce6471cd82122686e150216341d6a5caffff45e6991d374b22",
+    "before": "060a0d20114d833293f28ed576b2f011434f5c22aa50c0341d8abda16d79c08d"
+  },
+  "tools/check_baseline.py": {
+    "after": "b550010c54ff979a0e375737223d21e56b6e3bec4128aff6048b572a191642f5",
+    "before": "a28709979edf18bee1ca2f41c2c75813de0909586346ad61e1a7ec529eff0f16"
+  },
+  "tools/check_map_location_phase10.py": {
+    "after": "e91d9ff33dd543cf47194b5c8f0323d3c9162409d6311188ced6757ea11be6d8",
+    "before": "3b545e8f92d404b27b711170f80711293b1e3c0c0261cc89d277e38e7716bda1"
+  },
+  "tools/check_map_location_phase11.py": {
+    "after": "bfbfbdcdaead344f64defbc9fcf5101153dd9fc4a5190ae60732560e976eb359",
+    "before": "ec4ccef8bdfa78ce009daef698028688a16fc9e0b6ae13f0135fb3f5ee1a0b4d"
+  },
+  "tools/check_map_location_phase12.py": {
+    "after": "ce73fbb23e316a17f5e8d61064fe8760b7af15319ba4fa778ee2a3b91f9a1cf3",
+    "before": "c4d75bb641322182bd631adda92dc4585c596ad1dfceaeddaf7b0309c60896df"
+  }
+}

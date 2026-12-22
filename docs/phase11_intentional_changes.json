@@ -1,0 +1,18 @@
+{
+  "lib/widgets/settings_section.dart": {
+    "after": "27a8d64efe915a729e22a7586bc3dd3bfd2372146a0d2a330c33f2ec2dc0f629",
+    "before": "4923a0d6d21e55970bcb1d7a6ba9adacf2e5eda90cfc26f743b8f272f1360d9b"
+  },
+  "pubspec.yaml": {
+    "after": "060a0d20114d833293f28ed576b2f011434f5c22aa50c0341d8abda16d79c08d",
+    "before": "1200f0db5b2281bee8e796b1a4a2852500b01166b6a39a168a8390605def5d71"
+  },
+  "tools/check_baseline.py": {
+    "after": "a28709979edf18bee1ca2f41c2c75813de0909586346ad61e1a7ec529eff0f16",
+    "before": "47b47f03df637fc0009cb90bb10ae92757e23402312306fa0ccf641f33775c5e"
+  },
+  "tools/check_map_location_phase10.py": {
+    "after": "3b545e8f92d404b27b711170f80711293b1e3c0c0261cc89d277e38e7716bda1",
+    "before": "4f5ac8dafef39102608fdcde0af21867954ce1cdaaa846a75b2a36d2226da55e"
+  }
+}
