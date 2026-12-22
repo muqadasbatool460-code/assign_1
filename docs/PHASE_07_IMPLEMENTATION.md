@@ -1,0 +1,9 @@
+# Phase 07 — Assignment 3 bonus features
+
+Manual page 19: automatic checkout address filling and a third Orders tab showing previous orders. Both are implemented in Flutter without modifying the existing Firestore schema. Home/Profile remain indices 0/1; Orders is appended at index 2, with the same shared toolbar, logout, theme and IndexedStack retention. Successful checkout and notification taps still select Home under the existing conditions.
+
+Checkout receives the UID-bound ProfileRepository through CartScreen. A fresh server read fills only untouched empty fields; edits, even when erased, win over asynchronous responses. Missing profile data is left blank. Failed profile fetches are nonfatal and retryable. An existing submission attempt is immutable; autofill never modifies it or writes to the user's saved profile.
+
+OrderHistoryRepository subscribes to the current user's own order subcollection and checks the authenticated UID before and during reads. The parser validates the existing saved shape, line totals, quantities, total, count and delivery fields, excluding malformed records with a visible count. Pending writes are skipped; cached results are labelled. Records are sorted newest first with ID tie-breaker. Details use immutable stored data, not current catalogue or profile information. New committed orders are picked up automatically. Retry/refresh resubscribes. An account-keyed host and StreamBuilder replacement discard old tab state; normal sign-out removes protected routes. Existing rules are unchanged and not deployed.
+
+No dependencies or schema changes. The inherited notification plugin and lockfile still need local build verification. Order history is not paginated, appropriate for a small assignment dataset. No GitHub actions or Firebase writes were made.

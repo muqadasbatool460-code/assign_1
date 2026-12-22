@@ -1,0 +1,58 @@
+[
+  {
+    "id": "headphones",
+    "name": "Wireless Headphones",
+    "price": 3499,
+    "description": "Over-ear wireless headphones with padded ear cups, adjustable headband and a rechargeable battery.",
+    "imageUrl": "assets/products/headphones.png"
+  },
+  {
+    "id": "smart-watch",
+    "name": "Smart Watch",
+    "price": 5999,
+    "description": "A lightweight smartwatch with activity tracking, a clear display and an adjustable strap.",
+    "imageUrl": "assets/products/smart-watch.png"
+  },
+  {
+    "id": "backpack",
+    "name": "Everyday Backpack",
+    "price": 2499,
+    "description": "A versatile backpack with a spacious main compartment, front pocket and padded shoulder straps.",
+    "imageUrl": "assets/products/backpack.png"
+  },
+  {
+    "id": "sneakers",
+    "name": "Casual Sneakers",
+    "price": 4299,
+    "description": "Comfortable lace-up sneakers with a cushioned sole for everyday wear.",
+    "imageUrl": "assets/products/sneakers.png"
+  },
+  {
+    "id": "speaker",
+    "name": "Portable Speaker",
+    "price": 2899,
+    "description": "A compact wireless speaker designed for listening at home or on the go.",
+    "imageUrl": "assets/products/speaker.png"
+  },
+  {
+    "id": "bottle",
+    "name": "Insulated Water Bottle",
+    "price": 1499,
+    "description": "A reusable insulated bottle with a screw-top lid and easy-grip body.",
+    "imageUrl": "assets/products/bottle.png"
+  },
+  {
+    "id": "mouse",
+    "name": "Wireless Mouse",
+    "price": 1799,
+    "description": "An ergonomic wireless mouse with a scroll wheel and a compact receiver.",
+    "imageUrl": "assets/products/mouse.png"
+  },
+  {
+    "id": "lamp",
+    "name": "LED Desk Lamp",
+    "price": 3199,
+    "description": "A minimalist adjustable desk lamp for a study or work area.",
+    "imageUrl": "assets/products/lamp.png"
+  }
+]

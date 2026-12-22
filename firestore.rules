@@ -1,0 +1,80 @@
+// Phase 08 reference rules. NOT deployed or wired into firebase.json.
+// Review existing live rules before adopting. Client totals are not trusted payment data.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    match /products/{productId} {
+      allow read: if request.auth != null;
+      // Catalogue writes are administrative only (Admin SDK/console).
+    }
+    match /users/{uid} {
+      function validProfileFields(data) {
+        return data.name is string && data.name.size() > 0 && data.name.size() <= 120
+          && data.get('phone', '') is string
+          && (data.get('phone', '') == '' || data.phone.matches('^03[0-9]{9}$'))
+          && data.get('city', '') is string && data.get('city', '').size() <= 120
+          && data.get('address', '') is string && data.get('address', '').size() <= 500;
+      }
+      allow read: if owner(uid);
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasAll(['name', 'email', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'phone', 'city', 'address'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && validProfileFields(request.resource.data);
+      allow update: if owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'city', 'address'])
+        && validProfileFields(request.resource.data);
+      match /orders/{orderId} {
+        allow read: if owner(uid);
+        allow create: if owner(uid)
+          && orderId.matches('^[A-Za-z0-9]{20}$')
+          && request.resource.data.keys().hasAll(['delivery', 'items', 'totalPaisa', 'itemCount', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['delivery', 'items', 'totalPaisa', 'itemCount', 'status', 'createdAt'])
+          && request.resource.data.delivery is map
+          && request.resource.data.delivery.keys().hasAll(['name', 'phone', 'city', 'address'])
+          && request.resource.data.delivery.keys().hasOnly(['name', 'phone', 'city', 'address'])
+          && request.resource.data.delivery.name is string
+          && request.resource.data.delivery.name.size() > 0
+          && request.resource.data.delivery.name.size() <= 120
+          && request.resource.data.delivery.phone is string
+          && request.resource.data.delivery.phone.matches('^03[0-9]{9}$')
+          && request.resource.data.delivery.city is string
+          && request.resource.data.delivery.city.size() > 0
+          && request.resource.data.delivery.city.size() <= 120
+          && request.resource.data.delivery.address is string
+          && request.resource.data.delivery.address.size() > 0
+          && request.resource.data.delivery.address.size() <= 500
+          && request.resource.data.items is list
+          && request.resource.data.items.size() > 0
+          && request.resource.data.items.size() <= 100
+          && request.resource.data.totalPaisa is int
+          && request.resource.data.totalPaisa >= 0
+          && request.resource.data.totalPaisa <= 5000000000000000
+          && request.resource.data.itemCount is int
+          && request.resource.data.itemCount >= request.resource.data.items.size()
+          && request.resource.data.itemCount <= 50000
+          && request.resource.data.status == 'placed'
+          && request.resource.data.createdAt == request.time;
+        // Client orders are immutable. No client update/delete grants.
+        // These rules check ownership and shape, not every list item's price.
+      }
+      match /cart/{productId} {
+        allow read: if owner(uid);
+        allow delete: if owner(uid);
+        allow create, update: if owner(uid)
+          && exists(/databases/$(database)/documents/products/$(productId))
+          && request.resource.data.keys().hasAll(['productId', 'quantity', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['productId', 'quantity', 'updatedAt'])
+          && request.resource.data.productId == productId
+          && request.resource.data.quantity is int
+          && request.resource.data.quantity > 0
+          && request.resource.data.quantity <= 500
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+  }
+}

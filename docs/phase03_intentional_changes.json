@@ -1,0 +1,50 @@
+{
+  "README.md": {
+    "after": "20dc92804eea5e3f7a5ef931db9ed9fdd945ff229ef23264c30b9d860aa375d2",
+    "before": "781da522efe9a10963a403c09432e53f026a476a0d6c5fe516da865568fe484b"
+  },
+  "docs/TEST_REPORT.md": {
+    "after": "037f37fa98b3f3998f9dc05a086595f02273de9654a0c86b36aa4a0e4307a5c2",
+    "before": "e3f3665c56b71e9d2557a41356bfdea78f59b14f8ab8f4910f33efa51d08d3fb"
+  },
+  "lib/screens/home_screen.dart": {
+    "after": "6accb08c27581c491f6005a5fa10f44dc6c43cea152a9735506090c72861fc3d",
+    "before": "4a37126e73fa5b6f8c242232c6e18aefc14da0d2620b842ceafbb988b28349af"
+  },
+  "lib/screens/product_catalogue.dart": {
+    "after": "4bbd1425058835da5080cb6df9dbd34f7775950d05f0820fb9807aa716264181",
+    "before": "2aa998670570cba4e9aad0130377d40a16787e693e8ca9b3de6681eaa60c278e"
+  },
+  "lib/screens/product_detail_screen.dart": {
+    "after": "a90517c53ac20384e2803ab6123dc52d3432807d9f717155b1b079c1516ed057",
+    "before": "aa6c6f4e9c43eff65480aa03adbaba4800539666bc1e4064f296ff5dbee88b09"
+  },
+  "lib/screens/product_list_screen.dart": {
+    "after": "630b5938a1f2d65046aa95cd569c374cf75f6cb5d94de9a19949fca4a217a037",
+    "before": "38e843667e8cf7f1b254674d21cca9a0df2c8b33a10ee118fe882b57351fe8a0"
+  },
+  "test/main_navigation_host_test.dart": {
+    "after": "3a614bb7ce5609d617abc62236932aa4d064f5d2f9a40ba1402c59b0631de7d8",
+    "before": "dc0e54b6ac5611ddd5ef4f576b8207dbcd73f16b5fe510240f01268be673ea9d"
+  },
+  "tools/check_baseline.py": {
+    "after": "0e6591d6fd98c06ec8a3ecc0097dc1736120601899555b79d61e9372db550921",
+    "before": "0972658474b8fe5674c567a481064ee0dc632813eb8842a338d16dc619fe7d75"
+  },
+  "tools/check_phase01a.py": {
+    "after": "a62225accac66a97daf5573f402623f367638da74970fb392ab4ed7629a2ed84",
+    "before": "0bb432517c7f1cf3634506001a28cf092e714e790bfe613316305696ae27349f"
+  },
+  "tools/check_phase01b.py": {
+    "after": "30819702b3e68f92d437f2e506d7334e2bf81eade0585a75a94b092525659329",
+    "before": "85a756b146fa1a8ac83ed0811e737178f3043665350a938635107fdcc53e5737"
+  },
+  "tools/check_phase01c.py": {
+    "after": "1f0dd7d98c138dcebaf6e43a98201ed3eff330f2d6a51d4bd451c5f8e02f7dcc",
+    "before": "32fbf1c0c60195f87cbf986664bbe5ae36a1b4bcf31e710d7a8fd1c2697bfa77"
+  },
+  "tools/check_phase02.py": {
+    "after": "4c8e054b6dce8ffee7950c60dffc13a97295dd849a50539aae4eefc91c0f54e8",
+    "before": "134da319d2284eaa1c95f7ab19d3cd6ee4516619af52e9f6ced3a4cbb1691556"
+  }
+}
