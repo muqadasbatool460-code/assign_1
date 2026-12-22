@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import '../models/order_history.dart';
 import '../models/product.dart';
 import '../services/order_history_service.dart';
+import '../services/device_location_platform.dart';
+import '../widgets/order_session_guard.dart';
 import 'order_detail_screen.dart';
 
 class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key, required this.repository});
+  const OrdersScreen({super.key, required this.repository, this.locationSession});
   final OrderHistoryRepository repository;
+  final LocationSession? locationSession;
 
   @override
   State<OrdersScreen> createState() => _OrdersScreenState();
@@ -39,17 +42,21 @@ class _OrdersScreenState extends State<OrdersScreen> {
     setState(() { _orders = next; });
   }
 
-  Future<void> _open(SavedOrder order) async {
-    if (_opening || ModalRoute.of(context)?.isCurrent != true) return;
+  Future<void> _open(SavedOrder order, bool Function() isActive) async {
+    if (_opening || !isActive() || ModalRoute.of(context)?.isCurrent != true) return;
+    final session = widget.locationSession;
     _opening = true;
     try {
       await Navigator.of(context).push<void>(MaterialPageRoute<void>(
-        builder: (_) => OrderDetailScreen(order: order)));
+        builder: (_) => OrderDetailScreen(order: order,
+          locationSession: session)));
     } finally { _opening = false; }
   }
 
   @override
-  Widget build(BuildContext context) => StreamBuilder<OrderHistory>(
+  Widget build(BuildContext context) => OrderSessionGuard(
+    session: widget.locationSession,
+    builder: (context, isActive) => StreamBuilder<OrderHistory>(
     stream: _orders, builder: (context, snapshot) {
       // StreamBuilder retains old data when changing streams. Never display it
       // until the new subscription has emitted a result.
@@ -83,11 +90,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
               return Card(key: ValueKey('order-${order.id}'), child: ListTile(
                 title: Text('Order #${order.id}', maxLines: 2, overflow: TextOverflow.ellipsis),
                 subtitle: Text('${orderDate(context, order.createdAt)}\n${order.itemCount} item(s) · ${orderStatus(order.status)}\n${formatPkr(order.totalPaisa)}'),
-                isThreeLine: true, trailing: const Icon(Icons.chevron_right), onTap: () => _open(order),
+                isThreeLine: true, trailing: const Icon(Icons.chevron_right), onTap: () => _open(order, isActive),
               ));
             }, childCount: history.orders.length))),
         ]),
       ));
     },
-  );
+  ));
 }

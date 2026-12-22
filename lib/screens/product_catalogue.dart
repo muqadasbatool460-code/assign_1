@@ -7,6 +7,14 @@ import '../widgets/catalogue_message.dart';
 import '../widgets/product_card.dart';
 import 'product_detail_screen.dart';
 
+/// Responsive breakpoints use logical width, not physical pixels or platform.
+int catalogueColumnCount(double width, double textScale) {
+  if (width < 300 || textScale > 1.7) return 1;
+  if (width < 720) return 2;
+  if (width < 1050) return 3;
+  return 4;
+}
+
 /// Reusable catalogue owned by Home. FutureBuilder ignores completion of
 /// superseded requests and unsubscribes when the widget is disposed.
 class ProductCatalogue extends StatefulWidget {
@@ -69,7 +77,16 @@ class _ProductCatalogueState extends State<ProductCatalogue> {
         return const Center(child: CircularProgressIndicator());
       }
       if (snapshot.hasError || !snapshot.hasData) {
-        return CatalogueMessage(message: 'Could not load products. Tap to retry.', icon: Icons.cloud_off_outlined, onRetry: _retry);
+        final error = snapshot.error;
+        final invalidCatalogue = error is FormatException &&
+            error.message == 'No valid products in the catalogue.';
+        return CatalogueMessage(
+          message: invalidCatalogue
+              ? 'No valid products found. Check the catalogue data and retry.'
+              : 'Could not load products. Tap to retry.',
+          icon: invalidCatalogue ? Icons.inventory_2_outlined : Icons.cloud_off_outlined,
+          onRetry: _retry,
+        );
       }
       final result = snapshot.data!;
       if (result.products.isEmpty) {
@@ -78,11 +95,11 @@ class _ProductCatalogueState extends State<ProductCatalogue> {
       return LayoutBuilder(builder: (context, available) {
         final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
         final compact = available.maxHeight < 240 || textScale > 1.7;
-        final columns = available.maxWidth < 300 || textScale > 1.7 ? 1 : 2;
+        final columns = catalogueColumnCount(available.maxWidth, textScale);
         final width = (available.maxWidth - 32 - (columns - 1) * 12) / columns;
         final delegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns, crossAxisSpacing: 12, mainAxisSpacing: 12,
-          mainAxisExtent: math.min(width, 280.0) + 150.0 * math.max(1.0, textScale),
+          mainAxisExtent: math.min(width * 0.8, 172.0) + 144.0 * math.max(1.0, textScale),
         );
         Widget card(BuildContext context, int index) {
           final product = result.products[index];

@@ -1,4 +1,6 @@
-# ShopEase v3.0.0 — installation and Firebase setup
+# ShopEase v3.0.0 — historical installation and Firebase setup
+
+> For the 3.1.0+4 map/location release candidate, follow the [Phase 19 Windows build guide](map_location/PHASE19_WINDOWS_BUILD.md) and [Firebase handover](map_location/PHASE19_FIREBASE_HANDOVER.md). The instructions below describe the original release, not the latest dependency and rule setup.
 
 ## 1. Install development tools (Ubuntu or Windows)
 

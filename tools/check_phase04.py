@@ -48,7 +48,7 @@ class ProfileChecks(unittest.TestCase):
             self.assertNotIn(f"'{field}'", payload)
         for phrase in ('runTransaction<void>', 'transaction.get(_user)', 'if (!existing.exists)',
                        "data['email'] = user.email", "data['createdAt'] = FieldValue.serverTimestamp()",
-                       'transaction.set(_user, data, SetOptions(merge: true))'):
+                       'transaction.set(_user, data)', 'transaction.update(_user, data)'):
             self.assertIn(phrase, service)
         self.assertLess(service.index('if (!existing.exists)'), service.index("data['email']"))
         self.assertLess(service.index('transaction.get(_user)'), service.index('transaction.set(_user'))
@@ -73,9 +73,9 @@ class ProfileChecks(unittest.TestCase):
     def test_load_retry_save_feedback_and_duplicate_guard(self):
         screen = read('lib/screens/profile_screen.dart')
         for phrase in ('_loadFailed', 'else if (_loadFailed)', 'CircularProgressIndicator()',
-                       'onPressed: widget.enabled ? _load : null', "'Retry'", '_saving ||',
-                       'currentState?.validate()', 'enabled: widget.enabled && !_saving',
-                       'onPressed: widget.enabled && !_saving ? _save : null',
+                       'onPressed: widget.enabled ? _load : null', "'Retry'", '!_saving && !_picking',
+                       'currentState?.validate()', 'enabled: _editable',
+                       'onPressed: _editable ? _save : null',
                        "'Profile saved'", "'Could not save, try again'", 'Semantics(liveRegion: true'):
             self.assertIn(phrase, screen)
         self.assertLess(screen.index('_saving = true'), screen.index('await widget.repository.saveProfile'))
@@ -83,7 +83,7 @@ class ProfileChecks(unittest.TestCase):
     def test_lifecycle_and_retained_tab_state(self):
         screen = read('lib/screens/profile_screen.dart')
         host = read('lib/screens/main_navigation_host.dart')
-        self.assertGreaterEqual(screen.count('if (!mounted || generation != _generation) return;'), 4)
+        self.assertGreaterEqual(screen.count('if (!mounted || generation != _generation || !_active) return;'), 4)
         for phrase in ('didUpdateWidget', 'oldWidget.repository != widget.repository',
                        '++_generation', '_generation++', '_name.dispose()', '_phone.dispose()',
                        '_city.dispose()', '_address.dispose()'):
@@ -102,7 +102,7 @@ class ProfileChecks(unittest.TestCase):
             self.assertIn(path, unchanged)
         rules = read('firestore.rules')
         self.assertIn('allow update: if owner(uid)', rules)
-        self.assertIn("affectedKeys().hasOnly(['name', 'phone', 'city', 'address'])", rules)
+        self.assertIn("affectedKeys().hasOnly(['name', 'phone', 'city', 'address', 'deliveryLocation'])", rules)
 
     def test_new_automated_tests_prepared(self):
         self.assertEqual(read('test/user_profile_test.dart').count("test('"), 6)

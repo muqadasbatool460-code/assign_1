@@ -55,15 +55,15 @@ class CheckoutChecks(unittest.TestCase):
         for phrase in ('Form(key: _form', 'SingleChildScrollView', '_form.currentState?.validate()',
                        'DeliveryDetails.validateName', 'DeliveryDetails.validatePhone', 'DeliveryDetails.validateCity',
                        'DeliveryDetails.validateAddress', 'if (_attempt == null)', 'widget.repository.newAttemptId()',
-                       'widget.repository.placeOrder(_attemptId!, _attempt!)', 'enabled: !_busy && _attempt == null',
-                       'canPop: !_busy', 'if (!mounted) return;', 'Retry order', '_stale = true', 'LinearProgressIndicator()'):
+                       'widget.repository.placeOrder(_attemptId!, _attempt!)', 'enabled: _editable', '_active && !_busy && !_picking && !_completed && _attempt == null',
+                       'canPop: !_busy && !_picking', 'if (!mounted || !_active || generation != _scopeGeneration) return;', 'Retry order', '_stale = true', 'LinearProgressIndicator()'):
             self.assertIn(phrase, checkout)
         self.assertLess(checkout.index('await widget.repository.placeOrder'), checkout.index('Navigator.of(context).pop(receipt)'))
 
     def test_success_navigation_and_cart_refresh(self):
         cart = read('lib/screens/cart_screen.dart')
-        for phrase in ('push<OrderReceipt>', 'if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true)', 'Order placed! ID:',
-                       'Navigator.of(context).pop();', 'if (mounted && !completed) _refresh();'):
+        for phrase in ('push<OrderReceipt>', 'if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true && _sessionCurrent)', 'Order placed! ID:',
+                       'Navigator.of(context).pop();', 'if (mounted && !completed && _sessionCurrent) _refresh();'):
             self.assertIn(phrase, cart)
         self.assertIn('OrderService(userId: user.uid)', read('lib/screens/product_list_screen.dart'))
 

@@ -66,21 +66,21 @@ class BaselineChecks(unittest.TestCase):
         lock = yaml.safe_load(read('pubspec.lock'))
         self.assertEqual(pub['name'], 'shopease')
         self.assertEqual(pub['environment']['sdk'], lock['sdks']['dart'])
-        self.assertEqual(pub['version'], '3.0.0+3')
+        self.assertEqual(pub['version'], '3.1.0+4')
         for group in ['dependencies', 'dev_dependencies']:
             for name in pub[group]:
-                # Phases 05–06 and Map Phase 11 add declared dependencies;
+                # Phases 05–06 and Map Phases 11/13/14 add declared dependencies;
                 # the original distributed lock is kept until a real Flutter
                 # solver is available. Verify all locked dependencies, and
                 # explicitly validate the exact new map pins when installed.
                 pending = {'shared_preferences', 'share_plus', 'url_launcher',
-                           'flutter_local_notifications', 'flutter_map', 'latlong2'}
+                           'flutter_local_notifications', 'flutter_map', 'latlong2', 'geolocator', 'geocoding'}
                 if name in pending and name not in lock['packages']:
-                    if name in {'flutter_map', 'latlong2'}:
+                    if name in {'flutter_map', 'latlong2', 'geolocator', 'geocoding'}:
                         self.assertEqual(pub[group][name], {
-                            'flutter_map': '8.3.2', 'latlong2': '0.9.1'}[name])
+                            'flutter_map': '8.3.2', 'latlong2': '0.9.1', 'geolocator': '14.0.2', 'geocoding': '5.0.1'}[name])
                     continue
-                if name in {'flutter_map', 'latlong2'}:
+                if name in {'flutter_map', 'latlong2', 'geolocator', 'geocoding'}:
                     self.assertEqual(lock['packages'][name]['version'], pub[group][name])
                 self.assertIn(name, lock['packages'])
                 self.assertTrue(lock['packages'][name]['dependency'].startswith('direct'))

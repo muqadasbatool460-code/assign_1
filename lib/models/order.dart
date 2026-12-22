@@ -1,13 +1,15 @@
 import 'cart_item.dart';
+import 'delivery_location.dart';
 
 /// Immutable delivery data captured at submission time.
 class DeliveryDetails {
   DeliveryDetails({required String name, required String phone,
-    required String city, required String address})
+    required String city, required String address, this.deliveryLocation})
       : name = name.trim(), phone = phone.trim(), city = city.trim(),
         address = address.trim();
 
   final String name, phone, city, address;
+  final DeliveryLocation? deliveryLocation;
 
   static String? validateName(String? value) => _required(value, 'name', 120);
   static String? validatePhone(String? value) =>
@@ -28,6 +30,7 @@ class DeliveryDetails {
 
   Map<String, dynamic> toMap() => {
     'name': name, 'phone': phone, 'city': city, 'address': address,
+    if (deliveryLocation != null) 'deliveryLocation': deliveryLocation!.toMap(),
   };
 }
 
@@ -73,19 +76,34 @@ class OrderDraft {
   /// Compare a recovered receipt with this exact immutable request, ignoring
   /// the server-generated creation time. Do not confuse unrelated orders.
   bool matchesStored(Map<String, dynamic> data) {
-    bool sameMap(Map<String, dynamic> expected, Object? actual) =>
-        actual is Map && actual.length == expected.length &&
-        expected.entries.every((entry) => actual[entry.key] == entry.value);
-    final saved = data['items'];
-    if (data['totalPaisa'] != totalPaisa || data['itemCount'] != itemCount ||
-        data['status'] != 'placed' || !sameMap(delivery.toMap(), data['delivery']) ||
-        saved is! List || saved.length != lines.length) {
-      return false;
+    // Only the trusted server creation timestamp is outside the frozen payload.
+    final payload = Map<String, dynamic>.of(data)..remove('createdAt');
+    return _sameValue(toMap(), payload);
+  }
+
+  static bool _sameValue(Object? expected, Object? actual) {
+    if (expected is Map) {
+      return actual is Map && actual.length == expected.length &&
+          expected.entries.every((entry) => actual.containsKey(entry.key) &&
+            _sameValue(entry.value, actual[entry.key]));
     }
-    for (var i = 0; i < lines.length; i++) {
-      if (!sameMap(lines[i].toMap(), saved[i])) return false;
+    if (expected is List) {
+      if (actual is! List || expected.length != actual.length) return false;
+      for (var i = 0; i < expected.length; i++) {
+        if (!_sameValue(expected[i], actual[i])) return false;
+      }
+      return true;
     }
-    return true;
+    // Coordinates and device accuracy serialize as doubles; Firestore may
+    // represent integral values as ints. Money/counts must remain integers.
+    if (expected is double) {
+      return actual is num && expected.isFinite && actual.isFinite &&
+          expected == actual;
+    }
+    if (expected is int) return actual is int && expected == actual;
+    if (expected is String) return actual is String && expected == actual;
+    if (expected is bool) return actual is bool && expected == actual;
+    return expected == null && actual == null;
   }
 
   Map<String, dynamic> toMap() => {

@@ -2,15 +2,19 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../services/settings_actions.dart';
+import '../services/device_location_platform.dart';
 import '../theme/app_theme.dart';
 import '../screens/map_preview_screen.dart';
+import '../screens/location_picker_preview_screen.dart';
+import '../screens/device_location_screen.dart';
 
 class SettingsSection extends StatefulWidget {
   const SettingsSection({super.key, required this.enabled, required this.onLogout,
-    this.actions = const NativeSettingsActions()});
+    this.actions = const NativeSettingsActions(), this.locationSession});
   final bool enabled;
   final Future<void> Function() onLogout;
   final SettingsActions actions;
+  final LocationSession? locationSession;
 
   @override
   State<SettingsSection> createState() => _SettingsSectionState();
@@ -18,14 +22,15 @@ class SettingsSection extends StatefulWidget {
 
 class _SettingsSectionState extends State<SettingsSection> {
   bool _busy = false;
+  bool get _active => widget.enabled && (widget.locationSession?.isCurrent ?? true);
 
   void _message(String text) {
-    if (!mounted) return;
+    if (!mounted || !_active) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   Future<void> _run(Future<void> Function() action, String failure) async {
-    if (_busy || !widget.enabled) return;
+    if (_busy || !_active) return;
     setState(() => _busy = true);
     try {
       await action();
@@ -39,7 +44,7 @@ class _SettingsSectionState extends State<SettingsSection> {
   @override
   Widget build(BuildContext context) {
     final settings = ThemeSettingsScope.maybeOf(context);
-    final active = widget.enabled && !_busy;
+    final active = _active && !_busy;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 32),
       const Divider(),
@@ -95,9 +100,36 @@ class _SettingsSectionState extends State<SettingsSection> {
         trailing: const Icon(Icons.chevron_right),
         enabled: active,
         onTap: active ? () => _run(() async {
+          final session = widget.locationSession;
           await Navigator.of(context).push<void>(
-            MaterialPageRoute(builder: (_) => const MapPreviewScreen()));
+            MaterialPageRoute(builder: (_) => MapPreviewScreen(session: session)));
         }, 'Could not open the map preview.') : null,
+      ),
+      ListTile(
+        key: const ValueKey('settings-location-picker'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.location_on_outlined),
+        title: const Text('Delivery location picker'),
+        trailing: const Icon(Icons.chevron_right),
+        enabled: active,
+        onTap: active ? () => _run(() async {
+          final session = widget.locationSession;
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => LocationPickerPreviewScreen(liveAssistance: true, session: session)));
+        }, 'Could not open the location picker.') : null,
+      ),
+      ListTile(
+        key: const ValueKey('settings-device-location'),
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.my_location),
+        title: const Text('Device location'),
+        trailing: const Icon(Icons.chevron_right),
+        enabled: active,
+        onTap: active ? () => _run(() async {
+          final session = widget.locationSession;
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => DeviceLocationScreen.live(session: session)));
+        }, 'Could not open device location.') : null,
       ),
       ListTile(
         key: const ValueKey('settings-logout'),

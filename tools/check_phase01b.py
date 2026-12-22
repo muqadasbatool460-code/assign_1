@@ -57,11 +57,11 @@ class CartChecks(unittest.TestCase):
     def test_cart_entry_and_mutation_controls(self):
         landing = read('lib/screens/product_list_screen.dart')
         self.assertIn("tooltip: 'Open cart'", landing)
-        self.assertIn('CartScreen(repository: _cart, profileRepository: _profileRepository, orderRepository:', landing)
+        self.assertIn('CartScreen(repository: cart, profileRepository: profileRepository,', landing)
         s = read('lib/screens/cart_screen.dart')
         for phrase in ('changeQuantity(item.productId, -1)', 'changeQuantity(item.productId, 1)',
                        'removeProduct(item.productId)', '_busy || !item.isAvailable',
-                       'item.quantity! <= 1', 'if (!mounted) return;', 'if (_busy) return;', 'formatPkr(cart.subtotalPaisa)'):
+                       'item.quantity! <= 1', 'if (!mounted || !_sessionCurrent) return;', 'if (_busy || !_sessionCurrent) return;', 'formatPkr(cart.subtotalPaisa)'):
             self.assertIn(phrase, s)
 
     def test_loading_empty_error_refresh(self):
@@ -75,8 +75,8 @@ class CartChecks(unittest.TestCase):
         s = read('lib/screens/cart_screen.dart')
         self.assertIn('Unavailable or invalid item. Remove it before checkout.', s)
         self.assertIn('_busy || !cart.canCheckout', s)
-        self.assertIn('CheckoutScreen(cart: cart, repository: widget.orderRepository,', s)
-        self.assertIn('if (mounted && !completed) _refresh();', s)
+        self.assertIn('CheckoutScreen(cart: cart, repository: orderRepository,', s)
+        self.assertIn('if (mounted && !completed && _sessionCurrent) _refresh();', s)
         checkout = read('lib/screens/checkout_screen.dart')
         self.assertIn('Delivery information', checkout)
         self.assertIn('widget.repository.placeOrder(', checkout)

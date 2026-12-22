@@ -1,12 +1,14 @@
 // Retain Flutter's in-SDK Material types until a coordinated UI migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../models/product_photo.dart';
 
-/// Supports real network product photos and the bundled demo illustrations.
+/// Supports merchant photos and bundled fictional demo product photography.
 class ProductImage extends StatelessWidget {
-  const ProductImage({super.key, required this.source, required this.label});
+  const ProductImage({super.key, required this.source, required this.label, this.productId});
   final String source;
   final String label;
+  final String? productId;
 
   Widget _placeholder(BuildContext context, {bool loading = false}) {
     final colors = Theme.of(context).colorScheme;
@@ -23,15 +25,16 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (source.startsWith('assets/products/')) {
-      return Image.asset(source, fit: BoxFit.contain, width: double.infinity,
+    final resolved = resolveProductImage(source, productId: productId);
+    if (resolved.startsWith('assets/products/')) {
+      return Image.asset(resolved, fit: BoxFit.contain, width: double.infinity,
         semanticLabel: label, errorBuilder: (context, error, stack) => _placeholder(context));
     }
-    final uri = Uri.tryParse(source);
+    final uri = Uri.tryParse(resolved);
     if (uri == null || !uri.hasAuthority || !['https', 'http'].contains(uri.scheme)) {
       return _placeholder(context);
     }
-    return Image.network(source, fit: BoxFit.contain, width: double.infinity,
+    return Image.network(resolved, fit: BoxFit.contain, width: double.infinity,
       semanticLabel: label,
       loadingBuilder: (context, child, progress) => progress == null
           ? child : _placeholder(context, loading: true),

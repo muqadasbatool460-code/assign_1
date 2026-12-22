@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Build-time, non-personal configuration for ShopEase's raster map.
 enum ShopMapMode { disabled, demo, configured }
 
@@ -27,7 +29,7 @@ class MapProviderConfig {
   bool get isDemo => mode == ShopMapMode.demo;
 
   factory MapProviderConfig.fromEnvironment() => MapProviderConfig.resolve(
-    mode: const String.fromEnvironment('SHOPEASE_MAP_MODE', defaultValue: 'disabled'),
+    mode: const String.fromEnvironment('SHOPEASE_MAP_MODE', defaultValue: kIsWeb && kDebugMode ? 'demo' : 'disabled'),
     tileUrl: const String.fromEnvironment('SHOPEASE_TILE_URL_TEMPLATE'),
     attribution: const String.fromEnvironment('SHOPEASE_TILE_ATTRIBUTION'),
     attributionUrl: const String.fromEnvironment('SHOPEASE_TILE_ATTRIBUTION_URL'),
@@ -74,6 +76,12 @@ class MapProviderConfig {
 
   static Uri? _httpsUri(String value) {
     if (value.isEmpty || value.contains(RegExp(r'[\s\\]'))) return null;
+    // Uri normalizes an empty user-info prefix; guard the raw authority first.
+    final authority = RegExp(r'^https://([^/?#]+)', caseSensitive: false)
+        .firstMatch(value)?.group(1);
+    if (authority == null || authority.contains('@') || authority.contains('%')) {
+      return null;
+    }
     final uri = Uri.tryParse(value);
     if (uri == null || uri.scheme != 'https' || !uri.hasAuthority ||
         uri.host.isEmpty || uri.userInfo.isNotEmpty || uri.hasQuery ||

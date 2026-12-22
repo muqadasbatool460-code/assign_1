@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../models/cart_item.dart';
 import '../models/product.dart';
+import '../utils/bounded_async.dart';
 
 abstract class CartRepository {
   Future<CartContents> loadCart();
@@ -46,7 +47,9 @@ class CartService implements CartRepository {
     final snapshot = await _firestore.collection('users').doc(user.uid)
         .collection('cart').get(const GetOptions(source: Source.server));
     _checkSession(user.uid);
-    final items = await Future.wait(snapshot.docs.map((doc) async {
+    final items = await mapInBatches<QueryDocumentSnapshot<Map<String, dynamic>>, CartItem>(
+      snapshot.docs, maxConcurrent: 12,
+      beforeBatch: () => _checkSession(user.uid), convert: (doc) async {
       final data = doc.data();
       // The path is authoritative; do not trust a conflicting stored ID.
       final quantity = data['productId'] == doc.id
@@ -63,7 +66,7 @@ class CartService implements CartRepository {
         }
       }
       return CartItem(productId: doc.id, quantity: quantity, product: product);
-    }));
+    });
     _checkSession(user.uid);
     items.sort((a, b) {
       final byName = a.name.toLowerCase().compareTo(b.name.toLowerCase());

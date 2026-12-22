@@ -1,0 +1,14 @@
+{
+  "lib/widgets/delivery_map.dart": {
+    "after": "bc164a53a00725b71f0f19d853341791e2b07c222965446f531c567bcffafc29",
+    "before": "84db4c131dc9d93f46fb37e99b0b77b7b4f30ff9bf518f051030aab7454f54f6"
+  },
+  "lib/widgets/map_surface.dart": {
+    "after": "5d3d90c1e2ee155ce9e7e17314eb1acfe2c9700206ef7d53f4552242d61553e9",
+    "before": "c6cee24d5f5b8cd460f82c2f1bd4d897b9f66aa38517df295a49f8ad4f5ed4ea"
+  },
+  "lib/widgets/settings_section.dart": {
+    "after": "a3c38bc48b0e13598708bb8a17609d9af0fb5d445f459b27c556487a61dd929a",
+    "before": "27a8d64efe915a729e22a7586bc3dd3bfd2372146a0d2a330c33f2ec2dc0f629"
+  }
+}

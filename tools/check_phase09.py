@@ -17,7 +17,7 @@ def read(name):
 class FinalReleaseChecks(unittest.TestCase):
     def test_release_version_and_identity(self):
         pub = yaml.safe_load(read('pubspec.yaml'))
-        self.assertEqual(pub['version'], '3.0.0+3')
+        self.assertEqual(pub['version'], '3.1.0+4')
         self.assertEqual(pub['name'], 'shopease')
         gradle = read('android/app/build.gradle.kts')
         for contract in ('versionName = flutter.versionName', 'versionCode = flutter.versionCode', 'applicationId = "com.example.assignment1"'):
@@ -83,7 +83,7 @@ class FinalReleaseChecks(unittest.TestCase):
         for phrase in ('demo-shopease-a3', 'FIRESTORE_EMULATOR_HOST', 'assertFails(failed.commit())', 'assertSucceeds(batch.commit())', 'createdAt.isEqual'):
             self.assertIn(phrase, js)
         self.assertNotIn('shopease-20cd4', js)
-        self.assertEqual(js.count("\ntest('"), 4)
+        self.assertEqual(js.count("\ntest('"), 19)
 
     def test_final_guides_and_deferred_submission(self):
         setup = read('docs/INSTALLATION_AND_FIREBASE.md')

@@ -1,9 +1,11 @@
 // Retain Flutter's in-SDK Material types until a coordinated UI migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../services/map_provider.dart';
+import '../models/delivery_location.dart';
 
 /// Renderer-independent command port, attached only while a surface is alive.
 abstract class MapControllerPort {
@@ -18,12 +20,17 @@ class MapSurfaceSpec {
     required this.onReady,
     required this.onViewportChanged,
     required this.onTileResult,
+    this.selectedPin,
+    this.onPinTap,
   });
   final MapProviderConfig config;
   final MapViewport initialViewport;
   final ValueChanged<MapControllerPort> onReady;
   final ValueChanged<MapViewport> onViewportChanged;
   final ValueChanged<bool> onTileResult;
+  // Absent in ordinary map previews. Renderer cannot make a selection itself.
+  final DeliveryCoordinate? selectedPin;
+  final ValueChanged<DeliveryCoordinate>? onPinTap;
 }
 
 typedef MapSurfaceBuilder = Widget Function(BuildContext context, MapSurfaceSpec spec);
@@ -33,12 +40,15 @@ typedef RasterTileProviderFactory = TileProvider Function(MapProviderConfig conf
 TileProvider createRasterTileProvider(MapProviderConfig config) {
   if (!config.available) throw StateError('Map provider unavailable');
   return NetworkTileProvider(
-    headers: {'User-Agent': MapProviderConfig.userAgent},
-    // flutter_map's persistent HTTP cache honors freshness/validators with
-    // seven-day fallback freshness; do not override server cache directives.
-    cachingProvider: BuiltInMapCachingProvider.getOrCreateInstance(
-      maxCacheSize: MapProviderConfig.cacheSizeBytes,
-    ),
+    headers: kIsWeb ? const <String, String>{} : {'User-Agent': MapProviderConfig.userAgent},
+    // Only classroom/public-landmark tiles use the persistent HTTP cache.
+    // Configured maps can reveal a private address from tile keys/viewport.
+    // flutter_map still uses its bounded in-process image cache.
+    cachingProvider: config.isDemo
+        ? BuiltInMapCachingProvider.getOrCreateInstance(
+            maxCacheSize: MapProviderConfig.cacheSizeBytes,
+          )
+        : DisabledMapCachingProvider(),
     silenceExceptions: false,
     attemptDecodeOfHttpErrorResponses: false,
     abortObsoleteRequests: true,
@@ -108,6 +118,12 @@ class _RasterMapSurfaceState extends State<RasterMapSurface>
           flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
         ),
         onMapReady: _mapReady,
+        onTap: widget.spec.onPinTap == null ? null : (_, point) {
+          final selected = DeliveryCoordinate.tryCreate(point.latitude, point.longitude);
+          if (selected != null && selected.displayable) {
+            widget.spec.onPinTap?.call(selected);
+          }
+        },
         onPositionChanged: (camera, _) {
           final viewport = MapViewport.fromCamera(
             camera.center.latitude, camera.center.longitude, camera.zoom);
@@ -132,6 +148,29 @@ class _RasterMapSurfaceState extends State<RasterMapSurface>
           tileBuilder: (context, tileWidget, tile) => _TileDecodeObserver(
             tile: tile, onResult: _report, child: tileWidget),
         ),
+        if (widget.spec.selectedPin?.displayable == true)
+          MarkerLayer(markers: [
+            Marker(
+              point: LatLng(widget.spec.selectedPin!.latitude,
+                widget.spec.selectedPin!.longitude),
+              width: 34, height: 34,
+              alignment: Alignment.center,
+              child: IgnorePointer(child: Semantics(
+                label: 'Selected map pin',
+                child: Container(
+                  key: const ValueKey('map-selected-marker'),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 3),
+                    boxShadow: const [BoxShadow(color: Colors.black38, blurRadius: 5)],
+                  ),
+                  child: Icon(Icons.adjust, size: 21,
+                    color: Theme.of(context).colorScheme.onSecondary),
+                ),
+              )),
+            ),
+          ]),
       ],
     );
   }

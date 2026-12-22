@@ -1,0 +1,23 @@
+{
+  "phase": 19,
+  "version": "3.1.0+4",
+  "status": "source-release-candidate",
+  "baseline": {
+    "filename": "ShopEase_Map_Location_Phase18.zip",
+    "sha256": "b593c25c7410af17881c41a204bf33ea775d338d312246deca68b3eaa419c362",
+    "files": 264
+  },
+  "applicationId": "com.example.assignment1",
+  "firebaseProject": "shopease-20cd4",
+  "defaultMapMode": "disabled",
+  "privateProviderApprovalRequired": true,
+  "lockfileResolvedHere": false,
+  "apkBuilt": false,
+  "flutterAnalyzeExecuted": false,
+  "flutterTestExecuted": false,
+  "rulesEmulatorExecuted": false,
+  "deviceTestExecuted": false,
+  "githubPush": false,
+  "liveFirebaseChanged": false,
+  "providerProvisioned": false
+}

@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 // Retain Flutter's in-SDK Material types until a coordinated UI migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -13,6 +14,9 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  // Delivery addresses and pins are sensitive. Configure before any reads
+  // or listeners: the native SDK may cache data in memory, not on disk.
+  FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: false);
   final settings = ThemeSettings(DeviceThemePreferences());
   await settings.restore();
   await orderNotifications.initialize();

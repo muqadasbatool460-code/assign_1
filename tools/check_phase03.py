@@ -49,7 +49,7 @@ class HomeChecks(unittest.TestCase):
                        'snapshot.hasError || !snapshot.hasData', 'CircularProgressIndicator()',
                        'No products yet.', 'Could not load products. Tap to retry.',
                        'onRetry: _retry', 'Refresh products', 'GridView.builder',
-                       '1 : 2', 'ValueKey(product.id)'):
+                       'catalogueColumnCount', 'ValueKey(product.id)'):
             self.assertIn(phrase, page)
 
     def test_single_detail_route(self):

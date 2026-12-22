@@ -52,8 +52,17 @@ class ProfileService implements ProfileRepository {
       if (!existing.exists) {
         data['email'] = user.email;
         data['createdAt'] = FieldValue.serverTimestamp();
+        transaction.set(_user, data);
+      } else {
+        // Update the exact top-level map, not a recursive merge. Replacing a
+        // device pin with a manual pin must remove obsolete accuracyMeters.
+        // Legacy/invalid/stale pins are explicitly removed only on Save.
+        if (profile.deliveryLocation == null &&
+            existing.data()?.containsKey('deliveryLocation') == true) {
+          data['deliveryLocation'] = FieldValue.delete();
+        }
+        transaction.update(_user, data);
       }
-      transaction.set(_user, data, SetOptions(merge: true));
     });
     _checkSession();
   }

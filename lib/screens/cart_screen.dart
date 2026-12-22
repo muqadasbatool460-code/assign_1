@@ -1,3 +1,4 @@
+import 'dart:async';
 // Retain Flutter's in-SDK Material types until a coordinated UI migration.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -7,16 +8,18 @@ import '../models/order.dart';
 import '../services/order_service.dart';
 import '../services/profile_service.dart';
 import '../services/cart_service.dart';
+import '../services/device_location_platform.dart';
 import '../widgets/catalogue_message.dart';
 import '../widgets/product_image.dart';
 import 'checkout_screen.dart';
 
 class CartScreen extends StatefulWidget {
-  const CartScreen({super.key, required this.repository, required this.orderRepository, this.onOrderPlaced, this.profileRepository});
+  const CartScreen({super.key, required this.repository, required this.orderRepository, this.onOrderPlaced, this.profileRepository, this.locationSession});
   final CartRepository repository;
   final OrderRepository orderRepository;
   final VoidCallback? onOrderPlaced;
   final ProfileRepository? profileRepository;
+  final LocationSession? locationSession;
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -26,23 +29,58 @@ class _CartScreenState extends State<CartScreen> {
   late Future<CartContents> _cart;
   bool _busy = false;
   bool _openingCheckout = false;
+  bool _sessionEnded = false;
+  StreamSubscription<bool>? _sessionChanges;
+  bool get _sessionCurrent => !_sessionEnded && (widget.locationSession?.isCurrent ?? true);
+
+  void _endSession() {
+    if (!mounted || _sessionEnded) return;
+    setState(() {
+      _sessionEnded = true;
+      _cart = Future.value(CartContents([]));
+      _busy = false;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
-    _cart = _load();
+    final session = widget.locationSession;
+    _sessionEnded = session != null && !session.isCurrent;
+    _sessionChanges = session?.changes.listen((current) {
+      if (!current) _endSession();
+    }, onError: (Object _) => _endSession());
+    _cart = _sessionCurrent ? _load() : Future.value(CartContents([]));
+  }
+
+  @override
+  void didUpdateWidget(covariant CartScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.locationSession, widget.locationSession) ||
+        !identical(oldWidget.repository, widget.repository) ||
+        !identical(oldWidget.orderRepository, widget.orderRepository) ||
+        !identical(oldWidget.profileRepository, widget.profileRepository)) {
+      _endSession();
+    }
+  }
+
+  @override
+  void dispose() {
+    final changes = _sessionChanges;
+    if (changes != null) unawaited(changes.cancel().catchError((Object _) {}));
+    super.dispose();
   }
 
   Future<CartContents> _load() => Future<CartContents>.sync(() => widget.repository.loadCart());
 
   void _refresh() {
-    if (_busy) return;
+    if (_busy || !_sessionCurrent) return;
     final next = _load();
     setState(() { _cart = next; });
   }
 
   Future<void> _mutate(Future<void> Function() action, String success) async {
-    if (_busy) return;
+    if (_busy || !_sessionCurrent) return;
     setState(() => _busy = true);
     String message;
     try {
@@ -51,7 +89,7 @@ class _CartScreenState extends State<CartScreen> {
     } catch (_) {
       message = 'Could not update cart. Please try again.';
     }
-    if (!mounted) return;
+    if (!mounted || !_sessionCurrent) return;
     // Reload authoritative quantities and product prices after either result.
     setState(() {
       _busy = false;
@@ -63,15 +101,18 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future<void> _checkout(CartContents cart) async {
-    if (_busy || _openingCheckout || !cart.canCheckout) return;
+    if (!_sessionCurrent || _busy || _openingCheckout || !cart.canCheckout) return;
     _openingCheckout = true;
     var completed = false;
     try {
+      final orderRepository = widget.orderRepository;
+      final profileRepository = widget.profileRepository;
+      final session = widget.locationSession;
       final receipt = await Navigator.of(context).push<OrderReceipt>(MaterialPageRoute(
-        builder: (_) => CheckoutScreen(cart: cart, repository: widget.orderRepository,
-          profileRepository: widget.profileRepository),
+        builder: (_) => CheckoutScreen(cart: cart, repository: orderRepository,
+          profileRepository: profileRepository, locationSession: session),
       ));
-      if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true) {
+      if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true && _sessionCurrent) {
         completed = true;
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           duration: const Duration(seconds: 8),
@@ -83,7 +124,7 @@ class _CartScreenState extends State<CartScreen> {
       }
     } finally {
       _openingCheckout = false;
-      if (mounted && !completed) _refresh();
+      if (mounted && !completed && _sessionCurrent) _refresh();
     }
   }
 
@@ -101,7 +142,7 @@ class _CartScreenState extends State<CartScreen> {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(
                 width: 76, height: 76,
-                child: ProductImage(source: product?.imageUrl ?? '', label: item.name),
+                child: ProductImage(source: product?.imageUrl ?? '', label: item.name, productId: item.productId),
               )),
               const SizedBox(width: 12),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -152,9 +193,12 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Shopping cart'), actions: [
-      IconButton(onPressed: _busy ? null : _refresh, tooltip: 'Refresh cart', icon: const Icon(Icons.refresh)),
+      IconButton(onPressed: _busy || !_sessionCurrent ? null : _refresh, tooltip: 'Refresh cart', icon: const Icon(Icons.refresh)),
     ]),
-    body: SafeArea(child: FutureBuilder<CartContents>(
+    body: SafeArea(child: !_sessionCurrent
+        ? const Center(child: Padding(padding: EdgeInsets.all(24),
+            child: Text('Your session has ended. Sign in again.')))
+        : FutureBuilder<CartContents>(
       future: _cart,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {

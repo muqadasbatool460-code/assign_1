@@ -1,0 +1,126 @@
+{
+  "android/app/src/main/AndroidManifest.xml": {
+    "before": "d4a00c7347266999c321d37fb8ef266dcc5efcaccb19f0a9c83b5a61d9ffcbd6",
+    "after": "d262a7997e646aa65e87252ecea5d33066345a22093d08ef5fa145f2a081f95f"
+  },
+  "firestore.rules": {
+    "before": "e8f760d17733ddbc946b9631ddaf432d17ee2113e24268cc9ddc33b6c4f1e253",
+    "after": "ffff4fc3220e74d760fcb9df3f0be6ea63b2030624c025df072f111ac22d915e"
+  },
+  "lib/main.dart": {
+    "before": "deaddaa6fdea3418a38e734001089f0d81d24ec05b8c753987369c2c80fcda2b",
+    "after": "bf551efd52029a972e01fae3cd8132ed781a1f8cee587499c29d716d076cd310"
+  },
+  "lib/screens/cart_screen.dart": {
+    "before": "cf435732162d87cf7199717b9982751e5f56bf37abff372728262ff63904064e",
+    "after": "9109bb28aa5a4dfd6eb9abe47fdaf4cd3980eb58304f88074b3846b478ee10fc"
+  },
+  "lib/screens/delivery_address_review_screen.dart": {
+    "before": "9fdf64e9fb0ac54d35e7e9e0d91861e594f0786bedbfff62a93871a2c48c96ad",
+    "after": "373a9d0a5ffcf39a8146fbc73042d7c86cdb1fa5b2b839c9c027313e26353100"
+  },
+  "lib/screens/device_location_screen.dart": {
+    "before": "c47590f4d44869b158404dd982c36b9b360b8328f5c6a2dcf882ca263ca0d5c8",
+    "after": "3eaef7e06dc91c1b39b9407cc8dcd2008d288114f3be82ee8546be326bbeeba5"
+  },
+  "lib/screens/location_picker_preview_screen.dart": {
+    "before": "cbe714d568354b7940a5ddf2980f8d34bf738cf17d571722f442fd6cbee6611b",
+    "after": "4b10ce1627cf5c87392a97286a5c57c58a857cae7cee6eea72c7c7c64695f199"
+  },
+  "lib/screens/manual_location_picker_screen.dart": {
+    "before": "f1c9085d6eccd2086db70ddf8067e4c58c6479fc6e92fc34feb040fde3480688",
+    "after": "0b8fe0ced3d74962975d5e484348a6788bdafb765504950ed50196a1427e690f"
+  },
+  "lib/screens/map_preview_screen.dart": {
+    "before": "84a3741177487096b575f01e5b6bb89183433a5401455d25f58aae6fbda4f4fe",
+    "after": "6748be43aef4b5a1b0718b4b5edd6e9ea6746087d2785d6c026e2ce37a0e5864"
+  },
+  "lib/screens/product_list_screen.dart": {
+    "before": "93d3a3671fcb0de1c30b444a79e4453b8c2a80d265dad9036501d40eecd42e08",
+    "after": "504872d4fc9d94acf7e00d1538b7bc2e28d141f9f85211fdcfc63fe586615a68"
+  },
+  "lib/screens/profile_screen.dart": {
+    "before": "b164425056b33e03382f5b428604c6911e70fb0e3ba2d7c2328cedd041d3a9fb",
+    "after": "18f97fe21d4cfe9d12240a684760c921f0f8ac8ca42de0b89afe93994635c358"
+  },
+  "lib/services/cart_service.dart": {
+    "before": "9beecb9ed69d33b0d28e0f67e77785fa5ad13749e924d27cf237033a15001259",
+    "after": "84071a859d6fb57d52ac0e15a964c3b1819f85687d1c51c9804ed6ee0b650119"
+  },
+  "lib/services/location_service.dart": {
+    "before": "674d8a222d759d7e761a614955c460b9dda2b1e21051ec59a9ac44631799c46f",
+    "after": "a1f929a0a893a16b0b17b7d81504e4ebbeaf30798a473b021f5aedafbb58edf2"
+  },
+  "lib/widgets/delivery_map.dart": {
+    "before": "9f51bb038f72423c15f80b124f0adb2f6a49f2e6dfaf4a16ee04967774dc6845",
+    "after": "e7bee4c4907dfbd18aefc000ffd0622286104e970729033b51b9e0f8b6059859"
+  },
+  "lib/widgets/map_surface.dart": {
+    "before": "5d3d90c1e2ee155ce9e7e17314eb1acfe2c9700206ef7d53f4552242d61553e9",
+    "after": "8659a2931e6a706c740b3b843326fc3c9847d3a7d4df4b22ba33fcab4a091b2c"
+  },
+  "lib/widgets/order_destination_section.dart": {
+    "before": "39acd2b03e076ebae00c6508e89cd4c9040e199596e951f40e888b200a184643",
+    "after": "3a24c6165d6e3385cbde9452b1735adb034b6eab0caec343d266fbeaa3c85759"
+  },
+  "lib/widgets/settings_section.dart": {
+    "before": "5ca53dd99cd5e32659e16d63b7945dc6ce2634bd2d87e6affde5fd87ee77cdaa",
+    "after": "4625da06fd1384a1a5cfea7f9049d8db64421dfdf67713054a556484e71e0708"
+  },
+  "test/support/fake_device_location.dart": {
+    "before": "c7c6d9aa0d4066a470ae7ef275da8d56b12345a2000ca777c4bc96cdb65a4f48",
+    "after": "c717ebf6e4ed5efc9d56e1c1fbe8880e24fc12dc075e8e4473f1878770b60ac7"
+  },
+  "tools/check_map_location_phase11.py": {
+    "before": "b678c62d1cf05f1600a36c29ca16bb2af061a04db8ced0e9faa3f459465ea44c",
+    "after": "ff8fb7389d88d5dd4e264ab9b1e73435c560b566586b68faae7e008a8754b6fa"
+  },
+  "tools/check_map_location_phase12.py": {
+    "before": "3b0341d181e5f3f98c7f7d6008e1421e12b1362513f72720b822abc51628e3ee",
+    "after": "99d9691741f5d0ee67aab8a20b8656940bcfdfc9c413b2744d0e9703a0a88b6b"
+  },
+  "tools/check_map_location_phase13.py": {
+    "before": "a34be81ee57686286b90ae44d91ed5d865b3edee688c9f980f0a992b05d07248",
+    "after": "4a01befc8166115eace2cb9c42777346d034b3dcd726a02554cfc3e8a86b105b"
+  },
+  "tools/check_map_location_phase14.py": {
+    "before": "c8a0ffe5ccf2f176b0ac5acf3949659cf70caa066f623e9b87df9b59c86fb2a0",
+    "after": "cf512a0540d063a17ee113070a6c6729110fc4e8ac90fe33ade169e9fb947e81"
+  },
+  "tools/check_map_location_phase15.py": {
+    "before": "3325c70fc0af58c2838b33428db8b74ebc926959566db32e11b62ae6ad512d12",
+    "after": "7421261b9a4f77e5da892cd9c090929c56c053891474ca368fbbd3a64af0d165"
+  },
+  "tools/check_map_location_phase16.py": {
+    "before": "6080a45a3d6d55579a7d9b8ee14bd7cd9ef5202b53f85af34cca6f41d6c8f353",
+    "after": "21542f2c67dbc1d0dcd8fd61f6246feb0735b129d5cc1ac944ff56d7b3c7f652"
+  },
+  "tools/check_map_location_phase17.py": {
+    "before": "4c329eadae6b8dd6a7d51bbde03d8ad8bf5f105e732eb1249f72cc5e13ad3d0d",
+    "after": "fee6781b25dfb7962c0d284f8d7752942294b1419ddab27a72b9efec4b3152bc"
+  },
+  "tools/check_phase01b.py": {
+    "before": "079c60fd8c4b42456d6f7b73e6961c7a54eff287bb44c24b82aa76d29938bbc2",
+    "after": "38e96dbdd9b8352c0f7b40e32a01297b9c735286b9f7dbf5c68ee01dc08c603a"
+  },
+  "tools/check_phase05.py": {
+    "before": "14f6efbaeff33163f21ae4f22c0ea398d9b49ca435613f135fab0ecffa39ff7b",
+    "after": "5b2f6a0cf00f8023685fec37b59661cbb2b91a9f165c6e04c5e9c6e058ae6cf6"
+  },
+  "tools/check_phase06.py": {
+    "before": "8abf175772e38f037fa5bd5c13b0a2c4bc05cbaaa8a0ff0c296fcf6340ab98b2",
+    "after": "de3e50f73fcea29b5c151fe5301b39a11669bdfb3f1f2bdbb0c657dc5fa4b910"
+  },
+  "tools/check_phase07.py": {
+    "before": "a2a3f10a0d40d8ebe4abb90aa8466b44c11ff935d0bd084db62ab42b6b4d191f",
+    "after": "9db14e8a3a58f1c6d25abcc1cf44e3701f199288c59b88b7eea8741dd02e151c"
+  },
+  "tools/check_phase09.py": {
+    "before": "e98f4593f22aad76c1bda537f13af18d831e783ad3cc8e147c7927b19f0f71ec",
+    "after": "68e28e66f8e56e99744a0158ca1133ced0025fad851df4c6e422ec26481c9c7c"
+  },
+  "tools/rules_tests/rules.test.mjs": {
+    "before": "9a5ec272b563881cec2ec22a1c5a979877e213b1346975b9338ded707da16818",
+    "after": "e9c6027d11b9f5f44123a86c024e277cc520968ffc6fdd200d066c2865fbe632"
+  }
+}

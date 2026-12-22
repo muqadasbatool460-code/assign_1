@@ -30,6 +30,8 @@ void main() {
     expect(configured(valid, approved: false).available, isFalse);
     expect(configured(valid, attribution: ' ').available, isFalse);
     expect(configured(valid, legalUrl: 'http://tiles.example.org/license').available, isFalse);
+    expect(configured(valid, legalUrl: 'https://@tiles.example.org/license').available, isFalse);
+    expect(configured(valid, legalUrl: 'https://user@tiles.example.org/license').available, isFalse);
   });
   test('reject invalid templates, secrets, non-HTTPS and community endpoint bypass', () {
     for (final url in [

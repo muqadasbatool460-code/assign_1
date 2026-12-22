@@ -68,7 +68,7 @@ class NavigationChecks(unittest.TestCase):
         cart = read('lib/screens/cart_screen.dart')
         landing = read('lib/screens/product_list_screen.dart')
         self.assertEqual(cart.count('widget.onOrderPlaced?.call()'), 1)
-        self.assertLess(cart.index('if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true)'), cart.index('widget.onOrderPlaced?.call()'))
+        self.assertLess(cart.index('if (receipt != null && mounted && ModalRoute.of(context)?.isCurrent == true && _sessionCurrent)'), cart.index('widget.onOrderPlaced?.call()'))
         self.assertLess(cart.index('widget.onOrderPlaced?.call()'), cart.index('Navigator.of(context).pop();'))
         self.assertIn('if (mounted && _uid == user.uid && !_redirecting &&', landing)
         self.assertRegex(landing, r'FirebaseAuth\.instance\.currentUser\?\.uid == user\.uid\) \{\s+_tab\.value = 0;')

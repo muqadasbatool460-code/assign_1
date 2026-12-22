@@ -64,7 +64,7 @@ class AuditChecks(unittest.TestCase):
     def test_reference_rules_hardened(self):
         rules = read('firestore.rules')
         for s in ('request.resource.data.email == request.auth.token.email',
-                  "affectedKeys().hasOnly(['name', 'phone', 'city', 'address'])",
+                  "affectedKeys().hasOnly(['name', 'phone', 'city', 'address', 'deliveryLocation'])",
                   'validProfileFields(request.resource.data)', 'request.resource.data.createdAt == request.time',
                   "data.get('phone', '')", 'allow update: if owner(uid)', 'allow read: if owner(uid)'):
             self.assertIn(s, rules)

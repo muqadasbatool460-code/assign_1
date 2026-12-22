@@ -12,6 +12,8 @@ import '../services/android_order_notifications.dart';
 import '../services/notifying_order_repository.dart';
 import '../services/product_service.dart';
 import '../services/profile_service.dart';
+import '../services/firebase_location_session.dart';
+import '../services/device_location_platform.dart';
 import 'profile_screen.dart';
 import 'cart_screen.dart';
 import 'login_screen.dart';
@@ -29,6 +31,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   late final ProductRepository _repository;
   late CartService _cart;
   late ProfileRepository _profileRepository;
+  late LocationSession _profileLocationSession;
   late OrderHistoryRepository _historyRepository;
   Stream<DocumentSnapshot<Map<String, dynamic>>>? _profile;
   String? _uid;
@@ -129,9 +132,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
       _uid = user.uid;
       _cart = CartService(userId: user.uid);
       _profileRepository = ProfileService(userId: user.uid);
+      _profileLocationSession = FirebaseLocationSession.capture();
       _historyRepository = FirestoreOrderHistoryRepository(userId: user.uid);
       _profile = FirebaseFirestore.instance.collection('users').doc(user.uid).snapshots();
     }
+    final cart = _cart;
+    final profileRepository = _profileRepository;
+    final locationSession = _profileLocationSession;
+    final orderRepository = NotifyingOrderRepository(
+      OrderService(userId: user.uid), orderNotifications,
+      sessionIsCurrent: () => locationSession.isCurrent && !_redirecting && !_loggingOut,
+    );
     return MainNavigationHost(
       key: ValueKey(user.uid),
       controller: _tab,
@@ -141,10 +152,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
           tooltip: 'Open cart',
           icon: const Icon(Icons.shopping_cart_outlined),
           onPressed: _loggingOut ? null : () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => CartScreen(repository: _cart, profileRepository: _profileRepository, orderRepository: NotifyingOrderRepository(
-                OrderService(userId: user.uid), orderNotifications,
-                sessionIsCurrent: () => FirebaseAuth.instance.currentUser?.uid == user.uid,
-              ),
+            MaterialPageRoute(builder: (_) => CartScreen(repository: cart, profileRepository: profileRepository,
+              locationSession: locationSession, orderRepository: orderRepository,
               onOrderPlaced: () {
                 if (mounted && _uid == user.uid && !_redirecting &&
                     FirebaseAuth.instance.currentUser?.uid == user.uid) {
@@ -159,9 +168,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
           itemBuilder: (_) => const [PopupMenuItem(value: 'logout', child: Text('Log out'))],
         ),
       ]),
-      orders: OrdersScreen(repository: _historyRepository),
+      orders: OrdersScreen(repository: _historyRepository,
+        locationSession: _profileLocationSession),
       profile: ProfileScreen(email: user.email ?? '',
-        repository: _profileRepository, enabled: !_loggingOut, onLogout: _logout),
+        repository: _profileRepository, enabled: !_loggingOut, onLogout: _logout,
+        locationSession: _profileLocationSession),
       home: HomeScreen(
         profile: _profile!,
         repository: _repository, onAddToCart: _cart.addProduct,

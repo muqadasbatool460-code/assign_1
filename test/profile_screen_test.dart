@@ -7,6 +7,7 @@ import 'package:shopease/models/user_profile.dart';
 import 'package:shopease/screens/main_navigation_host.dart';
 import 'package:shopease/screens/profile_screen.dart';
 import 'package:shopease/services/profile_service.dart';
+import 'map_preview_test.dart' show tapVisible;
 
 class MemoryProfile implements ProfileRepository {
   final data = <String, dynamic>{'name': 'Ayesha', 'email': 'stored@example.com', 'createdAt': 123};
@@ -37,13 +38,19 @@ String value(WidgetTester tester, String name) =>
     tester.widget<TextFormField>(field(name)).controller!.text;
 Future<void> enter(WidgetTester tester, String name, String text) async {
   await tester.ensureVisible(field(name));
+  await tester.pump();
   await tester.enterText(field(name), text);
 }
 Future<void> save(WidgetTester tester) async {
+  // Focus/keyboard scrolling may continue after entering the final field.
+  // Let those animations finish before positioning and tapping the button.
   FocusManager.instance.primaryFocus?.unfocus();
-  await tester.pump();
-  await tester.ensureVisible(field('save'));
-  await tester.tap(field('save'));
+  await tester.pumpAndSettle();
+  final button = field('save');
+  await Scrollable.ensureVisible(tester.element(button), alignment: 0.5);
+  await tester.pumpAndSettle();
+  expect(button.hitTestable(), findsOneWidget);
+  await tester.tap(button);
   await tester.pump();
 }
 Finder tab(String label) => find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -99,7 +106,7 @@ void main() {
     expect(field('save'), findsNothing);
     expect(find.text('Retry'), findsOneWidget);
     repo.failLoad = false;
-    await tester.tap(find.text('Retry'));
+    await tapVisible(tester, find.text('Retry'));
     await tester.pumpAndSettle();
     expect(value(tester, 'name'), 'Ayesha');
     expect(repo.loads, 2);
@@ -144,19 +151,19 @@ void main() {
       profile: ProfileScreen(email: 'auth@example.com', repository: repo),
     )));
     await tester.pumpAndSettle();
-    await tester.tap(tab('Profile'));
+    await tapVisible(tester, tab('Profile'));
     await tester.pumpAndSettle();
     await enter(tester, 'phone', '03001234567');
-    await tester.tap(tab('Home'));
+    await tapVisible(tester, tab('Home'));
     await tester.pumpAndSettle();
-    await tester.tap(tab('Profile'));
+    await tapVisible(tester, tab('Profile'));
     await tester.pumpAndSettle();
     expect(value(tester, 'phone'), '03001234567');
     await save(tester);
     await tester.pumpAndSettle();
-    await tester.tap(tab('Home'));
+    await tapVisible(tester, tab('Home'));
     await tester.pumpAndSettle();
-    await tester.tap(tab('Profile'));
+    await tapVisible(tester, tab('Profile'));
     await tester.pumpAndSettle();
     expect(value(tester, 'phone'), '03001234567');
     expect(repo.loads, 1);

@@ -95,7 +95,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   children: [
                     ClipRRect(borderRadius: BorderRadius.circular(16),
                       child: AspectRatio(aspectRatio: 1.35,
-                        child: ProductImage(source: product.imageUrl, label: product.name))),
+                        child: ProductImage(source: product.imageUrl, label: product.name, productId: product.id))),
                     const SizedBox(height: 24),
                     Text(product.name, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),

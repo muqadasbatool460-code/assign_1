@@ -1,0 +1,54 @@
+{
+  "lib/models/delivery_location.dart": {
+    "after": "7c0b9295c31e61a9017bea7f6d492a8d66ba4aa66722eeacff83646450403a72",
+    "before": "78d05dca3a598f8f0650a7165c5916bc315c27c3c38bf2cd9141aa3cb3375100"
+  },
+  "lib/screens/device_location_screen.dart": {
+    "after": "c47590f4d44869b158404dd982c36b9b360b8328f5c6a2dcf882ca263ca0d5c8",
+    "before": "500cb13b01109e66546a2642fc2e21c066237b9fd92e289a0594e30f8ee22806"
+  },
+  "lib/screens/location_picker_preview_screen.dart": {
+    "after": "cbe714d568354b7940a5ddf2980f8d34bf738cf17d571722f442fd6cbee6611b",
+    "before": "a129313e25aa8a03f3fd1320bf6a4be7bd21d9729d4f4e901e05db4c416c0a89"
+  },
+  "lib/screens/manual_location_picker_screen.dart": {
+    "after": "18ce8b5523d763beff7aaac34669173a93c03138439b8efa9e2286bc35eb4181",
+    "before": "3f12a3ef3ad43558ddf2ef7bbab2c6aa765649b3050df9f1d87bd53793046e73"
+  },
+  "lib/services/manual_pin_selection.dart": {
+    "after": "6f1a9a4a1dbeb51d1d41adcb8582bea2ceac4c5ca58e03c5532d0aae02689a0f",
+    "before": "dcd9324b23ae5369fba3a3fb16b2da53129d04a725b1408b73b041f1b309d09c"
+  },
+  "lib/widgets/delivery_map.dart": {
+    "after": "53a87b2e19c622d90f45730b8f3016b03eabcb40d3eb3b421bc15d1960af0b92",
+    "before": "bc164a53a00725b71f0f19d853341791e2b07c222965446f531c567bcffafc29"
+  },
+  "lib/widgets/settings_section.dart": {
+    "after": "5ca53dd99cd5e32659e16d63b7945dc6ce2634bd2d87e6affde5fd87ee77cdaa",
+    "before": "9877498545f46935301a787f1cc872284417bf399d4857cbb940392c8e6ec451"
+  },
+  "pubspec.yaml": {
+    "after": "60142ee6f278039c5128b1cb62f68c69528d0cb7e3cda4f6a70821037d2dba6e",
+    "before": "45a0e59193665cce6471cd82122686e150216341d6a5caffff45e6991d374b22"
+  },
+  "tools/check_baseline.py": {
+    "after": "2c4acae8fbc6da3a4380945ddda3511854164180a45d10ec7b31211914458216",
+    "before": "b550010c54ff979a0e375737223d21e56b6e3bec4128aff6048b572a191642f5"
+  },
+  "tools/check_map_location_phase10.py": {
+    "after": "9da1d1264215550410971fda7c92d1c2b7faa2ad8f2537bc05272848cadc9c08",
+    "before": "e91d9ff33dd543cf47194b5c8f0323d3c9162409d6311188ced6757ea11be6d8"
+  },
+  "tools/check_map_location_phase11.py": {
+    "after": "b57ae209c95b1a9430f1c0fb56eb96a9a6f17fab3b883829f1a8e8466cafe461",
+    "before": "bfbfbdcdaead344f64defbc9fcf5101153dd9fc4a5190ae60732560e976eb359"
+  },
+  "tools/check_map_location_phase12.py": {
+    "after": "4b4650173960097f96be986a1e862829167b6d5ff993d95ed60f5196ede9e822",
+    "before": "ce73fbb23e316a17f5e8d61064fe8760b7af15319ba4fa778ee2a3b91f9a1cf3"
+  },
+  "tools/check_map_location_phase13.py": {
+    "after": "067afcf80b4f2bdd9515aa782b06648722b6eefa82ef3c0d0f65ec93d99e1849",
+    "before": "f6ed2dfadeed82d0f0cacd7034bc5a51bdd211bba8f905692489a686814b1807"
+  }
+}

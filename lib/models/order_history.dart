@@ -1,14 +1,17 @@
 import 'order.dart';
+import 'delivery_location.dart';
 
 /// A read-only snapshot of a confirmed order, independent of the catalogue.
 class SavedOrder {
   SavedOrder._({required this.id, required this.createdAt, required this.delivery,
     required List<OrderLine> items, required this.totalPaisa, required this.itemCount,
-    required this.status}) : items = List.unmodifiable(items);
+    required this.status, required this.hasUnusableDeliveryLocation}) : items = List.unmodifiable(items);
 
   final String id, status;
   final DateTime createdAt;
   final DeliveryDetails delivery;
+  /// A malformed optional pin must not hide a valid text-address order.
+  final bool hasUnusableDeliveryLocation;
   final List<OrderLine> items;
   final int totalPaisa, itemCount;
 
@@ -26,9 +29,10 @@ class SavedOrder {
       if (value is! String) invalid();
       return value;
     }
+    final pin = DeliveryLocation.tryFromMap(deliveryMap['deliveryLocation']);
     final delivery = DeliveryDetails(name: field(deliveryMap, 'name'),
       phone: field(deliveryMap, 'phone'), city: field(deliveryMap, 'city'),
-      address: field(deliveryMap, 'address'));
+      address: field(deliveryMap, 'address'), deliveryLocation: pin);
     if (!delivery.isValid) invalid();
     final items = <OrderLine>[];
     final ids = <String>{};
@@ -55,7 +59,8 @@ class SavedOrder {
       invalid();
     }
     return SavedOrder._(id: id, createdAt: createdAt, delivery: delivery,
-      items: items, totalPaisa: total, itemCount: count, status: status);
+      items: items, totalPaisa: total, itemCount: count, status: status,
+      hasUnusableDeliveryLocation: deliveryMap.containsKey('deliveryLocation') && pin == null);
   }
 }
 

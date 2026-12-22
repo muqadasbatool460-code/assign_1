@@ -70,9 +70,9 @@ class NotificationChecks(unittest.TestCase):
         self.assertIn('return receipt;', wrapper)
         self.assertNotIn('runTransaction', wrapper)
         host = read('lib/screens/product_list_screen.dart')
-        self.assertIn('orderRepository: NotifyingOrderRepository(', host)
+        self.assertIn('final orderRepository = NotifyingOrderRepository(', host)
         self.assertIn('OrderService(userId: user.uid), orderNotifications', host)
-        self.assertIn('sessionIsCurrent: () => FirebaseAuth.instance.currentUser?.uid == user.uid', host)
+        self.assertIn('sessionIsCurrent: () => locationSession.isCurrent && !_redirecting && !_loggingOut', host)
 
     def test_duplicate_claim_and_failure_isolation(self):
         service = read('lib/services/order_notifications.dart')

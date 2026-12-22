@@ -1,0 +1,22 @@
+{
+  "lib/screens/checkout_screen.dart": {
+    "after": "da886ceb96224f626b712cdd5245fda8f3ffea5423811921886b1852e201917d",
+    "before": "bf0b3b32dc35f5be9d9e1c1c84697bf4245c46f787fc789b0f4cc5c041c5cea9"
+  },
+  "lib/services/location_service.dart": {
+    "after": "43a84f24fc1668049e273d5fcae977aeeecbb15871bec0e2a37a6acd95e4b87b",
+    "before": "43ad26446f9248453fc089913289f64b07422475b8cba6b6481ee4b942bf14c1"
+  },
+  "test/location_service_test.dart": {
+    "after": "a1ac9eedc88845629daf7e901d788bc74e9a0ef2d004456c973044260fbea674",
+    "before": "c830508c8f2607c90466f23e672a489ed2ab1cbfc7100b7452ffaeecea7ced4d"
+  },
+  "test/product_catalogue_test.dart": {
+    "after": "5fa1a3f4323f531feb17f83b26f249134f96ca0c2e55a72a3b57019efd6f929e",
+    "before": "5af13d5ba82e2569b5e9455728fa169adb1268729a85c0d5e4fcbce10afbfe0a"
+  },
+  "tools/check_map_location_runtimefix03.py": {
+    "after": "679ab5b9b115d9735b06753a815e1326f6d56ccc224ed29d4a94e1ac921191b4",
+    "before": "991c885090fc03e41d91de0e39be478068b1469be797fee2c7f7f212983e7030"
+  }
+}

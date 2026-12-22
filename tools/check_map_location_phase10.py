@@ -119,7 +119,8 @@ class BaselineAndConfigurationTests(unittest.TestCase):
 
     def test_version_application_identity_brand_and_tabs_retained(self):
         base = CONTRACT["baseline"]
-        self.assertEqual(yaml.safe_load((ROOT / "pubspec.yaml").read_text())["version"], base["version"])
+        self.assertEqual(yaml.safe_load((ROOT / "pubspec.yaml").read_text())["version"], "3.1.0+4")
+        self.assertEqual(base["version"], "3.0.0+3")
         self.assertIn('applicationId = "' + base["androidApplicationId"] + '"', (ROOT / "android/app/build.gradle.kts").read_text())
         info = json.loads((ROOT / "android/app/google-services.json").read_text())
         self.assertEqual(info["project_info"]["project_id"], base["firebaseProjectId"])
@@ -130,14 +131,16 @@ class BaselineAndConfigurationTests(unittest.TestCase):
             self.assertIn("'" + name + "'", nav)
         self.assertEqual(len(base["tabs"]), 3)
 
-    def test_phase11_only_approved_map_runtime_deps(self):
+    def test_phase14_only_approved_map_gps_and_address_deps(self):
         deps = yaml.safe_load((ROOT / "pubspec.yaml").read_text())["dependencies"]
         self.assertEqual(deps["flutter_local_notifications"], "20.0.0")
         self.assertEqual(deps["cloud_firestore"], "^5.4.4")
         for package, version in CONTRACT["candidateDependencies"]["11"].items():
             self.assertEqual(deps[package], version)
-        for phase in ("13", "14"):
-            self.assertTrue(set(CONTRACT["candidateDependencies"][phase]).isdisjoint(deps))
+        for package, version in CONTRACT["candidateDependencies"]["13"].items():
+            self.assertEqual(deps[package], "14.0.2" if package == "geolocator" else version)
+        for package, version in CONTRACT["candidateDependencies"]["14"].items():
+            self.assertEqual(deps[package], version)
 
     def test_candidate_pins_are_exact_and_phase_separated(self):
         groups = CONTRACT["candidateDependencies"]
@@ -149,16 +152,24 @@ class BaselineAndConfigurationTests(unittest.TestCase):
             for version in group.values():
                 self.assertRegex(version, r"^\d+\.\d+\.\d+$")
 
-    def test_no_location_permission_added_yet(self):
+    def test_only_planned_foreground_location_permissions(self):
         ns = "{http://schemas.android.com/apk/res/android}name"
+        remove = "{http://schemas.android.com/tools}node"
+        expected = set(CONTRACT["permissions"]["futureManifest"])
+        actual = set()
         for manifest in (ROOT / "android/app/src").rglob("AndroidManifest.xml"):
             tree = ET.parse(manifest)
-            declared = {tag.attrib.get(ns, "") for tag in tree.findall("uses-permission")}
-            self.assertFalse(any("LOCATION" in name for name in declared))
+            declared = {tag.attrib.get(ns, "") for tag in tree.findall("uses-permission")
+                        if tag.attrib.get(remove) != "remove"}
+            locations = {name for name in declared if "LOCATION" in name}
+            self.assertTrue(locations.issubset(expected), manifest)
+            actual.update(locations)
+        self.assertEqual(actual, expected)
         main = ET.parse(ROOT / "android/app/src/main/AndroidManifest.xml")
-        self.assertEqual({e.attrib[ns] for e in main.findall("uses-permission")}, {
+        self.assertEqual({e.attrib[ns] for e in main.findall("uses-permission")
+                          if e.attrib.get(remove) != "remove"}, {
             "android.permission.INTERNET", "android.permission.POST_NOTIFICATIONS"
-        })
+        } | expected)
 
     def test_default_provider_safe_and_demo_not_for_private_data(self):
         provider = CONTRACT["provider"]
@@ -182,7 +193,10 @@ class BaselineAndConfigurationTests(unittest.TestCase):
 
     def test_reference_rules_and_emulator_config_unchanged(self):
         original = json.loads((DOC / "phase10_baseline_sha256.json").read_text())
-        for path in ("firestore.rules", "firebase.json", "firebase.emulator.json", "tools/rules_tests/rules.test.mjs"):
+        # Phase 15 implements the approved rules contract and expands emulator tests.
+        verify_preserved(self, {path: original[path] for path in
+            ("firestore.rules", "tools/rules_tests/rules.test.mjs")})
+        for path in ("firebase.json", "firebase.emulator.json"):
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), original[path])
         self.assertNotIn("firestore", json.loads((ROOT / "firebase.json").read_text()))
         cfg = json.loads((ROOT / "firebase.emulator.json").read_text())

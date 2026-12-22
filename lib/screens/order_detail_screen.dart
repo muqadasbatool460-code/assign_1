@@ -3,6 +3,12 @@
 import 'package:flutter/material.dart';
 import '../models/order_history.dart';
 import '../models/product.dart';
+import '../services/destination_maps.dart';
+import '../services/device_location_platform.dart';
+import '../services/map_provider.dart';
+import '../widgets/map_surface.dart';
+import '../widgets/order_destination_section.dart';
+import '../widgets/order_session_guard.dart';
 
 String orderDate(BuildContext context, DateTime date) {
   final local = date.toLocal();
@@ -13,13 +19,21 @@ String orderDate(BuildContext context, DateTime date) {
 String orderStatus(String status) => status == 'placed' ? 'Placed' : status;
 
 class OrderDetailScreen extends StatelessWidget {
-  const OrderDetailScreen({super.key, required this.order});
+  const OrderDetailScreen({super.key, required this.order,
+    this.locationSession, this.mapConfig,
+    this.surfaceBuilder = buildRasterMapSurface,
+    this.openMaps = openDestinationMaps});
   final SavedOrder order;
+  final LocationSession? locationSession;
+  final MapProviderConfig? mapConfig;
+  final MapSurfaceBuilder surfaceBuilder;
+  final Future<bool> Function(Uri) openMaps;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Order details')),
-    body: SafeArea(child: Center(child: ConstrainedBox(
+    body: SafeArea(child: OrderSessionGuard(session: locationSession,
+      builder: (context, isActive) => Center(child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 680),
       child: ListView(padding: const EdgeInsets.all(20), children: [
         Text('Order ID: ${order.id}', style: Theme.of(context).textTheme.titleLarge),
@@ -41,7 +55,12 @@ class OrderDetailScreen extends StatelessWidget {
         Text('Delivery information', style: Theme.of(context).textTheme.titleLarge),
         Text(order.delivery.name), Text(order.delivery.phone),
         Text(order.delivery.city), Text(order.delivery.address),
+        const SizedBox(height: 16),
+        OrderDestinationSection(order: order,
+          config: mapConfig ?? MapProviderConfig.fromEnvironment(),
+          isActive: isActive, session: locationSession,
+          surfaceBuilder: surfaceBuilder, openMaps: openMaps),
       ]),
-    ))),
+    )))),
   );
 }

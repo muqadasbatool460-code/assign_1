@@ -1,6 +1,30 @@
-# ShopEase — Assignment 3 / Final v3.0.0
+# ShopEase — Assignment 3 / Map & Location v3.1.0 release candidate
 
-This extends the original Flutter Assignment 1 application with the Phase 01A Firestore product catalogue and product details. The final application version is 3.0.0+3. Phase 01B adds the persistent Firestore shopping cart, quantity editing, removal, exact subtotals and a checkout summary route. Phase 01C adds the delivery form, atomic order placement and cart clearing. Phase 02 adds the Home/Profile navigation host. Phase 03 completes Home catalogue ownership. Phase 04 adds the editable profile. Phase 05 adds persistent dark mode, native sharing, support email and Profile logout. Phase 06 adds native local order notifications. Phase 07 adds saved-profile checkout autofill and authenticated Orders history.
+## Start here — Phase 19 handover
+
+**Version 3.1.0+4 (release candidate, source package).** All Phases 00–19 are
+packaged. Flutter/Android builds and real provider/Firebase/device acceptance
+are still pending. Follow these current guides rather than historical commands:
+
+- [Windows Android Studio installation and APK build](docs/map_location/PHASE19_WINDOWS_BUILD.md)
+- [Map, GPS and delivery address user guide](docs/map_location/PHASE19_USER_GUIDE.md)
+- [Firebase migration, verification and rollback](docs/map_location/PHASE19_FIREBASE_HANDOVER.md)
+- [Release audit and test evidence](docs/map_location/PHASE19_RELEASE_AUDIT.md)
+- [Release notes](MAP_LOCATION_PHASE19.md)
+
+The build defaults to **maps disabled** (text checkout remains usable); a
+public-landmark-only demo is available with an explicit build flag.
+Actual private delivery pins and GPS-assisted map selection require an
+approved configurable HTTPS tile provider. Native reverse lookup is optional
+and separately approved. No provider account or live service was configured.
+No APK is bundled. The existing Firebase client configuration, Android app ID,
+navigation and branding are retained. No GitHub or live Firebase changes.
+
+The remainder of this README is the historical Assignment 3 / Final v3.0.0
+implementation record; the Phase 19 guides supersede its version, installation,
+dependency, rules and acceptance details.
+
+This extends the original Flutter Assignment 1 application with the Phase 01A Firestore product catalogue and product details. The original Assignment 3 release was 3.0.0+3. Phase 01B adds the persistent Firestore shopping cart, quantity editing, removal, exact subtotals and a checkout summary route. Phase 01C adds the delivery form, atomic order placement and cart clearing. Phase 02 adds the Home/Profile navigation host. Phase 03 completes Home catalogue ownership. Phase 04 adds the editable profile. Phase 05 adds persistent dark mode, native sharing, support email and Profile logout. Phase 06 adds native local order notifications. Phase 07 adds saved-profile checkout autofill and authenticated Orders history.
 
 ## Existing application
 
@@ -11,7 +35,7 @@ This extends the original Flutter Assignment 1 application with the Phase 01A Fi
 
 The original Firebase project `shopease-20cd4` and Android package `com.example.assignment1` are retained. No remote Firebase or GitHub changes were made.
 
-## Open and run locally
+## Historical — open and run locally (v3.0.0)
 
 **Recommended starting point:** [Final installation and Firebase setup](docs/INSTALLATION_AND_FIREBASE.md). Follow the final guide in preference to historical phase notes below.
 
@@ -58,7 +82,7 @@ Run `python tools/check_baseline.py` (Python 3 and PyYAML required) for ten sour
 
 `firestore.rules` is the current Phase 08-hardened reference, intentionally not connected to `firebase.json` and not deployed. Review current live rules before adopting it. It permits authenticated catalogue reads and owner-scoped cart reads, additions, updates and deletion, in addition to the existing user profile permissions. It also permits owner-only order creation and reading, with immutable client orders. Other paths are denied by default. Do not replace broader live rules without review.
 
-## Final status
+## Historical final status (Assignment 3)
 
 All planned application source stages are packaged. Start with [Installation and Firebase setup](docs/INSTALLATION_AND_FIREBASE.md) and [Final release audit](docs/PHASE_09_FINAL_AUDIT.md). Android runtime validation, GitHub and the submission report remain deferred.
 

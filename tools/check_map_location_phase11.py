@@ -33,15 +33,15 @@ class Phase11SourceChecks(unittest.TestCase):
         self.assertEqual(deps['flutter_map'], '8.3.2')
         self.assertEqual(deps['latlong2'], '0.9.1')
         self.assertNotIn('dependency_overrides', pub)
-        self.assertNotIn('geolocator', deps)
-        self.assertNotIn('geocoding', deps)
-        self.assertEqual(pub['version'], '3.0.0+3')
+        self.assertEqual(deps['geolocator'], '14.0.2')
+        self.assertEqual(deps['geocoding'], '5.0.1')
+        self.assertEqual(pub['version'], '3.1.0+4')
         old = json.loads(read('docs/map_location/phase11_input_sha256.json'))
         self.assertEqual(sha256((ROOT/'pubspec.lock').read_bytes()).hexdigest(), old['pubspec.lock'])
 
     def test_provider_configuration_and_fail_closed(self):
         c = read('lib/services/map_provider.dart')
-        for token in ('SHOPEASE_MAP_MODE', "defaultValue: 'disabled'",
+        for token in ('SHOPEASE_MAP_MODE', "defaultValue: kIsWeb && kDebugMode ? 'demo' : 'disabled'",
                       'SHOPEASE_TILE_URL_TEMPLATE', 'SHOPEASE_TILE_ATTRIBUTION',
                       'SHOPEASE_TILE_ATTRIBUTION_URL', 'SHOPEASE_TILE_PROVIDER_APPROVED',
                       'if (!approved)', "uri.scheme != 'https'", 'uri.hasQuery',
@@ -53,7 +53,7 @@ class Phase11SourceChecks(unittest.TestCase):
 
     def test_privacy_and_network_consent_gate(self):
         ui = read('lib/widgets/delivery_map.dart')
-        self.assertIn('if (!widget.config.available || !_consented) return _gate(context);',ui)
+        self.assertIn('if (!_available || !_consented) return _gate(context);',ui)
         self.assertIn('onPressed: _begin',ui)
         self.assertIn('widget.surfaceBuilder(context, spec)',ui)
         self.assertIn('Not a delivery location',ui)
@@ -87,13 +87,13 @@ class Phase11SourceChecks(unittest.TestCase):
     def test_ui_accessibility_theme_and_existing_settings(self):
         ui = read('lib/widgets/delivery_map.dart')
         for token in ('Theme.of(context).colorScheme', 'Semantics(liveRegion: true',
-                      "tooltip: 'Zoom out'", "tooltip: 'Zoom in'", "tooltip: 'Reset map view'",
+                      "tooltip: 'Zoom out'", "tooltip: 'Zoom in'", "'Reset map view'",
                       'map-attribution', 'Expanded(child: ClipRect', 'Wrap(alignment:'):
             self.assertIn(token, ui)
         settings = read('lib/widgets/settings_section.dart')
         for name in ('dark-mode','share','support','logout','map-preview'):
             self.assertIn(f'settings-{name}', settings)
-        self.assertIn('const MapPreviewScreen()', settings)
+        self.assertIn('MapPreviewScreen(session: session)', settings)
         self.assertIn('onTap: active ?',settings)
 
     def test_no_location_or_firebase_in_map_runtime(self):
@@ -104,8 +104,12 @@ class Phase11SourceChecks(unittest.TestCase):
                               'getCurrentPosition','requestPermission','SharedPreferences'):
                 self.assertNotIn(forbidden, text, p)
         ns = '{http://schemas.android.com/apk/res/android}name'
+        remove = '{http://schemas.android.com/tools}node'
+        allowed = {'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION'}
         for p in (ROOT/'android/app/src').rglob('AndroidManifest.xml'):
-            self.assertFalse(any('LOCATION' in e.attrib.get(ns,'') for e in ET.parse(p).findall('uses-permission')))
+            active = {e.attrib.get(ns, '') for e in ET.parse(p).findall('uses-permission')
+                      if e.attrib.get(remove) != 'remove'}
+            self.assertTrue({name for name in active if 'LOCATION' in name}.issubset(allowed))
 
     def test_test_sources_have_fake_surface_and_memory_tile_renderer(self):
         widgets = read('test/map_preview_test.dart')

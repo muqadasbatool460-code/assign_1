@@ -40,8 +40,19 @@ Widget page(FakeMap fake, MapProviderConfig config, {
 
 MapProviderConfig demo() => MapProviderConfig.resolve(mode: 'demo');
 
+Future<void> tapVisible(WidgetTester tester, Finder target) async {
+  // ensureVisible changes the scroll offset; lay out that frame before hit testing.
+  await tester.pump();
+  if (target.hitTestable().evaluate().isEmpty) {
+    await tester.ensureVisible(target);
+    await tester.pump();
+  }
+  expect(target.hitTestable(), findsOneWidget);
+  await tester.tap(target);
+}
+
 Future<void> open(WidgetTester tester) async {
-  await tester.tap(key('map-open'));
+  await tapVisible(tester, key('map-open'));
   await tester.pump();
 }
 
@@ -81,16 +92,16 @@ void main() {
     old.onReady(fake.port);
     old.onViewportChanged(const MapViewport(31, 72, 17));
     await tester.pump();
-    await tester.tap(key('map-zoom-in'));
+    await tapVisible(tester, key('map-zoom-in'));
     expect(fake.port.moves.last.zoom, 18);
-    await tester.tap(key('map-zoom-out'));
+    await tapVisible(tester, key('map-zoom-out'));
     expect(fake.port.moves.last.zoom, 16);
-    await tester.tap(key('map-reset'));
+    await tapVisible(tester, key('map-reset'));
     expect(fake.port.moves.last, same(MapViewport.overview));
     old.onTileResult(false);
     await tester.pump();
     expect(key('map-retry'), findsOneWidget);
-    await tester.tap(key('map-retry'));
+    await tapVisible(tester, key('map-retry'));
     await tester.pump();
     expect(fake.spec!.initialViewport.latitude, 31);
     expect(fake.spec!.initialViewport.zoom, 17);
@@ -157,7 +168,7 @@ void main() {
     await tester.pump();
     expect(Theme.of(tester.element(key('map-status'))).brightness, Brightness.dark);
     expect(key('map-attribution'), findsOneWidget);
-    await tester.tap(key('map-attribution'));
+    await tapVisible(tester, key('map-attribution'));
     await tester.pump();
     expect(opened, Uri.parse('https://www.openstreetmap.org/copyright'));
     expect(tester.takeException(), isNull);
@@ -168,8 +179,7 @@ void main() {
       home: Scaffold(body: SingleChildScrollView(child: SettingsSection(
         enabled: true, onLogout: () async {}))),
     ));
-    await tester.ensureVisible(key('settings-map-preview'));
-    await tester.tap(key('settings-map-preview'));
+    await tapVisible(tester, key('settings-map-preview'));
     await tester.pumpAndSettle();
     expect(find.byType(MapPreviewScreen), findsOneWidget);
     // Build flags may enable a demo, but without tapping Open no tile loads.

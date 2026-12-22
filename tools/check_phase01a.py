@@ -65,7 +65,7 @@ class CatalogueChecks(unittest.TestCase):
     def test_catalogue_navigation_and_state_contract(self):
         page = read('lib/screens/product_catalogue.dart')
         for text in ('FutureBuilder<CatalogueResult>', 'CircularProgressIndicator', 'No products yet.',
-                     'Could not load products. Tap to retry.', 'GridView.builder', '1 : 2',
+                     'Could not load products. Tap to retry.', 'GridView.builder', 'catalogueColumnCount',
                      '_openProduct(product.id)', 'productId: productId', 'onRetry: _retry'):
             self.assertIn(text, page)
 

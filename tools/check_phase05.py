@@ -54,7 +54,7 @@ class SettingsChecks(unittest.TestCase):
 
     def test_settings_below_profile_and_accessible_on_error(self):
         profile = read('lib/screens/profile_screen.dart')
-        self.assertIn('SettingsSection(enabled: widget.enabled, onLogout: widget.onLogout!)', profile)
+        self.assertIn('SettingsSection(enabled: widget.enabled, onLogout: widget.onLogout!,', profile)
         self.assertLess(profile.index("'Save profile'"), profile.index('SettingsSection('))
         self.assertIn('],\n          if (widget.onLogout != null)', profile)
         section = read('lib/widgets/settings_section.dart')

@@ -1,4 +1,4 @@
-// Phase 08 reference rules. NOT deployed or wired into firebase.json.
+// Phase 18 audited reference rules. NOT deployed or wired into firebase.json.
 // Review existing live rules before adopting. Client totals are not trusted payment data.
 rules_version = '2';
 service cloud.firestore {
@@ -18,17 +18,57 @@ service cloud.firestore {
           && data.get('city', '') is string && data.get('city', '').size() <= 120
           && data.get('address', '') is string && data.get('address', '').size() <= 500;
       }
+      // Numeric comparisons also reject infinities and NaN. Coordinates are
+      // geographic; the client separately rejects non-renderable raster pins.
+      function validLocationCore(pin) {
+        return pin is map
+          && pin.keys().hasAll(['latitude', 'longitude', 'source'])
+          && pin.keys().hasOnly(['latitude', 'longitude', 'source', 'accuracyMeters', 'addressBinding'])
+          && pin.latitude is number && pin.latitude >= -90 && pin.latitude <= 90
+          && pin.longitude is number && pin.longitude >= -180 && pin.longitude <= 180
+          && pin.source is string && pin.source in ['manualPin', 'device']
+          && (!('accuracyMeters' in pin) ||
+            (pin.source == 'device' && pin.accuracyMeters is number
+              && pin.accuracyMeters > 0 && pin.accuracyMeters <= 20100000));
+      }
+      function validBoundAddress(binding, data) {
+        return binding is map
+          && binding.keys().hasAll(['city', 'address'])
+          && binding.keys().hasOnly(['city', 'address'])
+          && binding.city is string && binding.city.size() > 0 && binding.city.size() <= 120
+          && binding.address is string && binding.address.size() > 0 && binding.address.size() <= 500
+          && binding.city == binding.city.trim() && binding.address == binding.address.trim()
+          && binding.city == data.get('city', '') && binding.address == data.get('address', '');
+      }
+      function validProfileLocation(data) {
+        return !('deliveryLocation' in data) ||
+          (validLocationCore(data.deliveryLocation)
+            && 'addressBinding' in data.deliveryLocation
+            && validBoundAddress(data.deliveryLocation.addressBinding, data));
+      }
       allow read: if owner(uid);
       allow create: if owner(uid)
         && request.resource.data.keys().hasAll(['name', 'email', 'createdAt'])
-        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'phone', 'city', 'address'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'phone', 'city', 'address', 'deliveryLocation'])
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.createdAt == request.time
-        && validProfileFields(request.resource.data);
+        && validProfileFields(request.resource.data)
+        && validProfileLocation(request.resource.data);
       allow update: if owner(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'city', 'address'])
-        && validProfileFields(request.resource.data);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'city', 'address', 'deliveryLocation'])
+        && validProfileFields(request.resource.data)
+        // Old clients may leave the existing map untouched while editing text.
+        // Binding-aware clients suppress mismatches; changed/new maps must validate.
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['deliveryLocation'])
+          || validProfileLocation(request.resource.data));
       match /orders/{orderId} {
+        // An order's own immutable delivery text is its binding. No profile
+        // metadata, raw geocoder data or unknown nested fields are permitted.
+        function validOrderLocation(delivery) {
+          return !('deliveryLocation' in delivery) ||
+            (validLocationCore(delivery.deliveryLocation)
+              && !('addressBinding' in delivery.deliveryLocation));
+        }
         allow read: if owner(uid);
         allow create: if owner(uid)
           && orderId.matches('^[A-Za-z0-9]{20}$')
@@ -36,18 +76,19 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['delivery', 'items', 'totalPaisa', 'itemCount', 'status', 'createdAt'])
           && request.resource.data.delivery is map
           && request.resource.data.delivery.keys().hasAll(['name', 'phone', 'city', 'address'])
-          && request.resource.data.delivery.keys().hasOnly(['name', 'phone', 'city', 'address'])
+          && request.resource.data.delivery.keys().hasOnly(['name', 'phone', 'city', 'address', 'deliveryLocation'])
           && request.resource.data.delivery.name is string
-          && request.resource.data.delivery.name.size() > 0
+          && request.resource.data.delivery.name.trim().size() > 0
           && request.resource.data.delivery.name.size() <= 120
           && request.resource.data.delivery.phone is string
           && request.resource.data.delivery.phone.matches('^03[0-9]{9}$')
           && request.resource.data.delivery.city is string
-          && request.resource.data.delivery.city.size() > 0
+          && request.resource.data.delivery.city.trim().size() > 0
           && request.resource.data.delivery.city.size() <= 120
           && request.resource.data.delivery.address is string
-          && request.resource.data.delivery.address.size() > 0
+          && request.resource.data.delivery.address.trim().size() > 0
           && request.resource.data.delivery.address.size() <= 500
+          && validOrderLocation(request.resource.data.delivery)
           && request.resource.data.items is list
           && request.resource.data.items.size() > 0
           && request.resource.data.items.size() <= 100
